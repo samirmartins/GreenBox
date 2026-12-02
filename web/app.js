@@ -154,12 +154,15 @@ $$("[data-learn]").forEach((b) => b.addEventListener("click", () => {
 $$("[data-back]").forEach((b) => b.addEventListener("click", () => goto(learnReturn)));
 
 // ---------------------------------------------------------------- plotting
-function css(name) { return getComputedStyle(document.documentElement).getPropertyValue(name).trim(); }
+// Plots have their own fixed palette on a white background, independent of the page theme
+const PLOT = { "--text": "#1C0118", "--muted": "#4f5450", "--border": "#dbe2d8", "--surface": "#ffffff",
+  "--data": "#1C0118", "--contrast": "#D34E24", "--sage": "#BDC4A7" };
+function css(name) { return PLOT[name] ?? getComputedStyle(document.documentElement).getPropertyValue(name).trim(); }
 function layout(extra = {}) {
   const grid = css("--border");
   const axis = { gridcolor: grid, zerolinecolor: grid, linecolor: grid, automargin: true };
   return Object.assign({
-    paper_bgcolor: "rgba(0,0,0,0)", plot_bgcolor: "rgba(0,0,0,0)",
+    paper_bgcolor: "#ffffff", plot_bgcolor: "#ffffff",
     font: { family: "system-ui, -apple-system, Segoe UI, sans-serif", size: 13, color: css("--text") },
     margin: { l: 60, r: 16, t: 36, b: 50 },
     legend: { orientation: "h", y: 1.02, yanchor: "bottom", x: 0, font: { size: 12 } },
@@ -1023,13 +1026,6 @@ $("#copy-eq").addEventListener("click", async () => {
   try { await navigator.clipboard.writeText(txt); $("#copy-eq").textContent = "Copied ✓"; }
   catch (_) { download("equation.txt", txt); }
   setTimeout(() => ($("#copy-eq").textContent = "Copy equation"), 1500);
-});
-
-// Redraw plots in the new palette when the OS theme changes
-window.matchMedia("(prefers-color-scheme: dark)").addEventListener("change", () => {
-  if (S.dataInfo) drawData(S.dataInfo);
-  if (S.results) renderResults();
-  if (S.calibration) showCalibration(S.calibration);
 });
 
 // ---------------------------------------------------------------- home demo

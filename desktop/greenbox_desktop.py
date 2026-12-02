@@ -15,6 +15,11 @@ import threading
 import time
 from pathlib import Path
 
+if sys.platform.startswith("linux"):
+    # Light GTK theme for the native menu bar and dialogs, whatever the desktop theme is
+    # (a dark system theme made the menu text unreadable); the page sets its own colours.
+    os.environ.setdefault("GTK_THEME", "Adwaita")
+
 import webview
 from webview.menu import Menu, MenuAction, MenuSeparator
 
