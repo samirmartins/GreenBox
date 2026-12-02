@@ -1,0 +1,13 @@
+\begin{tabular}{lrrr}
+\toprule
+Cost model & $t_{+}$ & $t_{\times}$ & $\rho$ \\
+\midrule
+Intel Core i5-8500 CPU @ 3.00GHz, latency & 1.007 & 1.006 & 1.00 \\
+Intel Core i5-8500 CPU @ 3.00GHz, throughput & 0.126 & 0.126 & 1.00 \\
+\midrule
+Uniform operation count & 1 & 1 & 1.00 \\
+Toom-3, 64-bit words & $64$ & $64^{\log_3 5}$ & 6.92 \\
+Karatsuba, 64-bit words~\cite{Naz23} & $64$ & $64^{\log_2 3}$ & 11.39 \\
+Schoolbook, 64-bit words & $64$ & $64^{2}$ & 64.00 \\
+\bottomrule
+\end{tabular}

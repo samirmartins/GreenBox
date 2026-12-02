@@ -1,0 +1,61 @@
+{
+ "_note": "Published, peer-reviewed polynomial / linear input-output models on the benchmarks, copied verbatim from the cited papers (read in full on 2026-10-23). RMSE is free-run simulation on the test data, in the physical units of the output. null = not reported. Sch26 = Schoukens, Champneys, Beintema, Rogers, Data-Centric Engineering 7 (2026) e40, Table 6 (scores, units from Table 9), lags from Table 2 (nu, ny), PNARX degree from Table 3. Sch26 does not state which Silverbox test record is 'SB 1'; its column order matches the multisine / arrow / arrow-without-extrapolation order of the same authors' IFAC 2024 baseline paper, so SB 1 is taken as the multisine record.",
+ "dc_motor": {
+  "source": "Lac20",
+  "where": "Lacerda et al. 2020, p. 1 (identified model printed in the paper)",
+  "model": "NARMAX, degree 2, ny = nu = 2",
+  "terms": 9,
+  "noise_terms": 1,
+  "rmse": null,
+  "unit": null,
+  "protocol": "no validation metric reported"
+ },
+ "silverbox": {
+  "source": "Sch26",
+  "where": "Table 6, column SB 1 (multisine test record, see note)",
+  "model": "polynomial NARX, degree 7, nu = 14, ny = 7",
+  "terms": null,
+  "rmse": 0.505,
+  "unit": "mV",
+  "linear": {
+   "model": "ARX, nu = 14, ny = 7",
+   "rmse": 6.95
+  },
+  "protocol": "full multisine test record; GreenBox validates on its first 20 000 samples"
+ },
+ "wiener_hammerstein": {
+  "source": "Sch26",
+  "where": "Table 6, column WH",
+  "model": "polynomial NARX, degree 5, nu = 12, ny = 6",
+  "terms": null,
+  "rmse": 30.5,
+  "unit": "mV",
+  "linear": {
+   "model": "ARX, nu = 12, ny = 6",
+   "rmse": 43.4
+  },
+  "protocol": "full test record (78 800 samples); GreenBox validates on its first 20 000 samples"
+ },
+ "emps": {
+  "source": "Sch26",
+  "where": "Table 6, column EMPS",
+  "model": "polynomial NARX, degree 3, nu = 5, ny = 6, at 1 kHz",
+  "terms": null,
+  "rmse": 2.65,
+  "unit": "mm",
+  "linear": {
+   "model": "ARX, nu = 5, ny = 6",
+   "rmse": 11
+  },
+  "protocol": "test record at 1 kHz; GreenBox uses the same records decimated to 100 Hz"
+ },
+ "lanl_three_story": {
+  "source": null,
+  "where": "AR/ARX models are the standard features of this data set (Figueiredo et al.); they are reported for damage detection, not for free-run accuracy",
+  "model": null,
+  "terms": null,
+  "rmse": null,
+  "unit": "g",
+  "protocol": "no comparable free-run figure published"
+ }
+}

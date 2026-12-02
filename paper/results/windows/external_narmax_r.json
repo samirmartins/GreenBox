@@ -1,0 +1,33 @@
+{
+  "dc_motor": {
+    "error": "non-conformable arrays"
+  },
+  "silverbox": {
+    "terms": 4,
+    "val_r2": 0.8804,
+    "val_rmse_phys": 0.0193,
+    "diverged": false,
+    "seconds": 8.0142
+  },
+  "emps": {
+    "terms": 2,
+    "val_r2": -2.0903,
+    "val_rmse_phys": 0.1451,
+    "diverged": false,
+    "seconds": 1.251
+  },
+  "lanl_three_story": {
+    "terms": 10,
+    "val_r2": null,
+    "val_rmse_phys": null,
+    "diverged": true,
+    "seconds": 1.0115
+  },
+  "wiener_hammerstein": {
+    "terms": 2,
+    "val_r2": -0.0312,
+    "val_rmse_phys": 0.243,
+    "diverged": false,
+    "seconds": 9.2192
+  }
+}

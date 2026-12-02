@@ -1,0 +1,324 @@
+{
+ "machine": {
+  "system": "Windows 11",
+  "cpu": "Intel(R) Core(TM) i5-8500 CPU @ 3.00GHz",
+  "machine": "AMD64",
+  "python": "3.14.5",
+  "numpy": "2.3.5"
+ },
+ "targets": {
+  "Cortex-M3, float32": {
+   "t_add": 17.0,
+   "t_mult": 33.0,
+   "rho": 1.9411764705882353
+  },
+  "Cortex-M3, float64": {
+   "t_add": 56.0,
+   "t_mult": 52.0,
+   "rho": 0.9285714285714286
+  },
+  "Cortex-M4F, float32": {
+   "t_add": 1.0,
+   "t_mult": 1.0,
+   "rho": 1.0
+  },
+  "Cortex-M4F, float64": {
+   "t_add": 56.0,
+   "t_mult": 52.0,
+   "rho": 0.9285714285714286
+  }
+ },
+ "benchmarks": {
+  "dc_motor": {
+   "targets": {
+    "Cortex-M3, float32": {
+     "n_changed": 3,
+     "changed": [
+      {
+       "method": "epsilon",
+       "n_terms": 6,
+       "n_add": 5,
+       "n_mult": 6,
+       "val_r2": 0.9016000574206755,
+       "fp_n_terms": 5,
+       "fp_n_add": 4,
+       "fp_n_mult": 7,
+       "fp_val_r2": 0.9417621537652767,
+       "pred": 283.0,
+       "fp_pred": 299.0,
+       "instr": 371.33,
+       "fp_instr": 331.16
+      },
+      {
+       "method": "weighted",
+       "n_terms": 11,
+       "n_add": 10,
+       "n_mult": 15,
+       "val_r2": 0.986637861650695,
+       "fp_n_terms": 10,
+       "fp_n_add": 9,
+       "fp_n_mult": 15,
+       "fp_val_r2": 0.9852516926937622,
+       "pred": 665.0,
+       "fp_pred": 648.0,
+       "instr": 804.27,
+       "fp_instr": 759.37
+      },
+      {
+       "method": "tchebycheff",
+       "n_terms": 10,
+       "n_add": 9,
+       "n_mult": 13,
+       "val_r2": 0.983818462870779,
+       "fp_n_terms": 9,
+       "fp_n_add": 8,
+       "fp_n_mult": 13,
+       "fp_val_r2": 0.982267562863157,
+       "pred": 582.0,
+       "fp_pred": 565.0,
+       "instr": 722.31,
+       "fp_instr": 676.74
+      }
+     ]
+    },
+    "Cortex-M3, float64": {
+     "n_changed": 0,
+     "changed": []
+    },
+    "Cortex-M4F, float64": {
+     "n_changed": 0,
+     "changed": []
+    }
+   },
+   "prediction": [
+    {
+     "pred": 320.0,
+     "instr": 237.64
+    },
+    {
+     "pred": 588.0,
+     "instr": 465.41
+    },
+    {
+     "pred": 1284.0,
+     "instr": 1086.44
+    },
+    {
+     "pred": 1124.0,
+     "instr": 975.32
+    },
+    {
+     "pred": 1812.0,
+     "instr": 1297.57
+    }
+   ]
+  },
+  "silverbox": {
+   "targets": {
+    "Cortex-M3, float32": {
+     "n_changed": 3,
+     "changed": [
+      {
+       "method": "weighted",
+       "n_terms": 10,
+       "n_add": 9,
+       "n_mult": 11,
+       "val_r2": 0.9668938107173501,
+       "fp_n_terms": 8,
+       "fp_n_add": 7,
+       "fp_n_mult": 9,
+       "fp_val_r2": 0.9972200981956608,
+       "pred": 516.0,
+       "fp_pred": 416.0,
+       "instr": 793.76,
+       "fp_instr": 627.94
+      },
+      {
+       "method": "euclidean",
+       "n_terms": 9,
+       "n_add": 8,
+       "n_mult": 8,
+       "val_r2": 0.9045764201044233,
+       "fp_n_terms": 8,
+       "fp_n_add": 7,
+       "fp_n_mult": 9,
+       "fp_val_r2": 0.9972200981956608,
+       "pred": 400.0,
+       "fp_pred": 416.0,
+       "instr": 650.75,
+       "fp_instr": 627.94
+      },
+      {
+       "method": "tchebycheff",
+       "n_terms": 9,
+       "n_add": 8,
+       "n_mult": 8,
+       "val_r2": 0.9045764201044233,
+       "fp_n_terms": 8,
+       "fp_n_add": 7,
+       "fp_n_mult": 9,
+       "fp_val_r2": 0.9972200981956608,
+       "pred": 400.0,
+       "fp_pred": 416.0,
+       "instr": 650.75,
+       "fp_instr": 627.94
+      }
+     ]
+    },
+    "Cortex-M3, float64": {
+     "n_changed": 0,
+     "changed": []
+    },
+    "Cortex-M4F, float64": {
+     "n_changed": 0,
+     "changed": []
+    }
+   },
+   "prediction": [
+    {
+     "pred": 324.0,
+     "instr": 370.28
+    },
+    {
+     "pred": 860.0,
+     "instr": 935.6
+    },
+    {
+     "pred": 1876.0,
+     "instr": 2015.64
+    }
+   ]
+  },
+  "emps": {
+   "targets": {
+    "Cortex-M3, float32": {
+     "n_changed": 0,
+     "changed": []
+    },
+    "Cortex-M3, float64": {
+     "n_changed": 0,
+     "changed": []
+    },
+    "Cortex-M4F, float64": {
+     "n_changed": 0,
+     "changed": []
+    }
+   },
+   "prediction": [
+    {
+     "pred": 268.0,
+     "instr": 292.34
+    },
+    {
+     "pred": 1176.0,
+     "instr": 1233.45
+    },
+    {
+     "pred": 1068.0,
+     "instr": 1105.08
+    },
+    {
+     "pred": 5336.0,
+     "instr": 5485.79
+    }
+   ]
+  },
+  "lanl_three_story": {
+   "targets": {
+    "Cortex-M3, float32": {
+     "n_changed": 0,
+     "changed": []
+    },
+    "Cortex-M3, float64": {
+     "n_changed": 0,
+     "changed": []
+    },
+    "Cortex-M4F, float64": {
+     "n_changed": 0,
+     "changed": []
+    }
+   },
+   "prediction": [
+    {
+     "pred": 592.0,
+     "instr": 679.77
+    },
+    {
+     "pred": 808.0,
+     "instr": 917.89
+    },
+    {
+     "pred": 1024.0,
+     "instr": 1160.85
+    },
+    {
+     "pred": 1132.0,
+     "instr": 1287.96
+    },
+    {
+     "pred": 3024.0,
+     "instr": 3373.51
+    }
+   ]
+  },
+  "wiener_hammerstein": {
+   "targets": {
+    "Cortex-M3, float32": {
+     "n_changed": 1,
+     "changed": [
+      {
+       "method": "tchebycheff",
+       "n_terms": 12,
+       "n_add": 11,
+       "n_mult": 14,
+       "val_r2": 0.9906546362170295,
+       "fp_n_terms": 11,
+       "fp_n_add": 10,
+       "fp_n_mult": 17,
+       "fp_val_r2": 0.9911512380924606,
+       "pred": 649.0,
+       "fp_pred": 731.0,
+       "instr": 981.14,
+       "fp_instr": 1039.68
+      }
+     ]
+    },
+    "Cortex-M3, float64": {
+     "n_changed": 0,
+     "changed": []
+    },
+    "Cortex-M4F, float64": {
+     "n_changed": 0,
+     "changed": []
+    }
+   },
+   "prediction": [
+    {
+     "pred": 268.0,
+     "instr": 298.87
+    },
+    {
+     "pred": 484.0,
+     "instr": 555.28
+    },
+    {
+     "pred": 1660.0,
+     "instr": 1787.29
+    },
+    {
+     "pred": 1444.0,
+     "instr": 1560.2
+    },
+    {
+     "pred": 9532.0,
+     "instr": 9891.17
+    }
+   ]
+  }
+ },
+ "fit": {
+  "slope": 1.0383200766180607,
+  "intercept": -16.833001752576337,
+  "r2": 0.9942485098877143
+ }
+}

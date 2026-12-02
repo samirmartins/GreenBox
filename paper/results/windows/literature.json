@@ -1,0 +1,248 @@
+{
+ "machine": {
+  "system": "Windows 11",
+  "cpu": "Intel(R) Core(TM) i5-8500 CPU @ 3.00GHz",
+  "machine": "AMD64",
+  "python": "3.14.5",
+  "numpy": "2.3.5"
+ },
+ "benchmarks": {
+  "dc_motor": {
+   "published": [
+    {
+     "source": "Lac20",
+     "name": null,
+     "family": "NARMAX",
+     "terms": [
+      "y(k-1)",
+      "y(k-2)",
+      "u(k-1)",
+      "u(k-1) * y(k-1)",
+      "u(k-2)",
+      "u(k-1) * y(k-2)",
+      "u(k-2) * y(k-1)",
+      "u(k-2) * y(k-2)",
+      "y(k-2)^2"
+     ],
+     "n_terms": 9,
+     "n_add": 8,
+     "n_mult": 14,
+     "complexity": 22.145712,
+     "val_r2": 0.9793003791720551
+    }
+   ],
+   "green": {
+    "cheapest": {
+     "n_terms": 3,
+     "n_add": 2,
+     "n_mult": 4,
+     "complexity": 6.0395319999999995,
+     "val_r2": 0.7189445319473967
+    },
+    "epsilon": {
+     "n_terms": 5,
+     "n_add": 4,
+     "n_mult": 7,
+     "complexity": 11.072856,
+     "val_r2": 0.9417621537652767
+    },
+    "weighted": {
+     "n_terms": 10,
+     "n_add": 9,
+     "n_mult": 15,
+     "complexity": 24.15927,
+     "val_r2": 0.9852516926937622
+    },
+    "euclidean": {
+     "n_terms": 10,
+     "n_add": 9,
+     "n_mult": 15,
+     "complexity": 24.15927,
+     "val_r2": 0.9852516926937622
+    },
+    "tchebycheff": {
+     "n_terms": 9,
+     "n_add": 8,
+     "n_mult": 13,
+     "complexity": 21.139504000000002,
+     "val_r2": 0.982267562863157
+    },
+    "accurate": {
+     "n_terms": 12,
+     "n_add": 11,
+     "n_mult": 23,
+     "complexity": 34.223634,
+     "val_r2": 0.9900580547561206
+    }
+   }
+  },
+  "silverbox": {
+   "published": [
+    {
+     "source": "Kha19",
+     "name": "M1",
+     "family": "NARX",
+     "terms": [
+      "y(k-1)",
+      "y(k-2)",
+      "y(k-3)",
+      "u(k-1)",
+      "u(k)",
+      "y(k-1)^3"
+     ],
+     "n_terms": 6,
+     "n_add": 5,
+     "n_mult": 8,
+     "complexity": 13.086414,
+     "val_r2": 0.7414143260349857
+    }
+   ],
+   "green": {
+    "cheapest": {
+     "n_terms": 4,
+     "n_add": 3,
+     "n_mult": 3,
+     "complexity": 6.040674,
+     "val_r2": 0.8804210172792447
+    },
+    "epsilon": {
+     "n_terms": 4,
+     "n_add": 3,
+     "n_mult": 3,
+     "complexity": 6.040674,
+     "val_r2": 0.8804210172792447
+    },
+    "weighted": {
+     "n_terms": 8,
+     "n_add": 7,
+     "n_mult": 9,
+     "complexity": 16.107322,
+     "val_r2": 0.9972200981956608
+    },
+    "euclidean": {
+     "n_terms": 8,
+     "n_add": 7,
+     "n_mult": 9,
+     "complexity": 16.107322,
+     "val_r2": 0.9972200981956608
+    },
+    "tchebycheff": {
+     "n_terms": 8,
+     "n_add": 7,
+     "n_mult": 9,
+     "complexity": 16.107322,
+     "val_r2": 0.9972200981956608
+    },
+    "accurate": {
+     "n_terms": 15,
+     "n_add": 14,
+     "n_mult": 21,
+     "complexity": 35.233268,
+     "val_r2": 0.9800196613159828
+    }
+   }
+  },
+  "wiener_hammerstein": {
+   "published": [
+    {
+     "source": "Pir09",
+     "name": "QN-SEMP",
+     "family": "NARX",
+     "terms": [
+      "y(k-1)",
+      "y(k-3)",
+      "y(k-4)",
+      "u(k-3)",
+      "u(k-5)",
+      "u(k-9)",
+      "u(k-10)",
+      "y(k-3) * u(k-4)",
+      "y(k-4)^2",
+      "u(k-3) * u(k-9)",
+      "u(k-3) * u(k-10)",
+      "u(k-4) * u(k-6)",
+      "u(k-6) * u(k-7)",
+      "y(k-4)^3",
+      "u(k-5)^3"
+     ],
+     "n_terms": 15,
+     "n_add": 14,
+     "n_mult": 25,
+     "complexity": 39.2581,
+     "val_r2": 0.9772419417966605
+    },
+    {
+     "source": "Pir12",
+     "name": "MSP-SEMP",
+     "family": "NARX",
+     "terms": [
+      "y(k-1)",
+      "y(k-2)",
+      "y(k-3)",
+      "y(k-4)",
+      "u(k-3)",
+      "u(k-6)",
+      "u(k-9)",
+      "u(k-4)^3",
+      "u(k-3) * u(k-5)",
+      "u(k-3) * u(k-8)",
+      "u(k-5) * u(k-6)",
+      "y(k-1) * u(k-3)",
+      "y(k-2) * u(k-3)",
+      "y(k-3) * u(k-3)",
+      "y(k-4) * u(k-3)"
+     ],
+     "n_terms": 15,
+     "n_add": 14,
+     "n_mult": 24,
+     "complexity": 38.251892,
+     "val_r2": 0.9848691881862398
+    }
+   ],
+   "green": {
+    "cheapest": {
+     "n_terms": 3,
+     "n_add": 2,
+     "n_mult": 3,
+     "complexity": 5.033324,
+     "val_r2": 0.7701085978081041
+    },
+    "epsilon": {
+     "n_terms": 5,
+     "n_add": 4,
+     "n_mult": 5,
+     "complexity": 9.06044,
+     "val_r2": 0.9325005245247906
+    },
+    "weighted": {
+     "n_terms": 13,
+     "n_add": 12,
+     "n_mult": 19,
+     "complexity": 31.206152,
+     "val_r2": 0.9953768560868801
+    },
+    "euclidean": {
+     "n_terms": 13,
+     "n_add": 12,
+     "n_mult": 19,
+     "complexity": 31.206152,
+     "val_r2": 0.9953768560868801
+    },
+    "tchebycheff": {
+     "n_terms": 11,
+     "n_add": 10,
+     "n_mult": 17,
+     "complexity": 27.179036,
+     "val_r2": 0.9911512380924606
+    },
+    "accurate": {
+     "n_terms": 57,
+     "n_add": 56,
+     "n_mult": 123,
+     "complexity": 180.175184,
+     "val_r2": 0.9967332792724377
+    }
+   }
+  }
+ }
+}

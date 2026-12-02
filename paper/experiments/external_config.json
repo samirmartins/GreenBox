@@ -1,0 +1,42 @@
+{
+ "dc_motor": {
+  "file": "dc_motor.csv",
+  "mode": "split",
+  "n_train": 250,
+  "degree": 3,
+  "ny": 3,
+  "nu": 2
+ },
+ "silverbox": {
+  "file": "silverbox.csv",
+  "mode": "separate",
+  "n_train": null,
+  "degree": 3,
+  "ny": 2,
+  "nu": 8
+ },
+ "emps": {
+  "file": "emps.csv",
+  "mode": "separate",
+  "n_train": null,
+  "degree": 3,
+  "ny": 6,
+  "nu": 3
+ },
+ "lanl_three_story": {
+  "file": "lanl_three_story.csv",
+  "mode": "separate",
+  "n_train": null,
+  "degree": 1,
+  "ny": 20,
+  "nu": 15
+ },
+ "wiener_hammerstein": {
+  "file": "wiener_hammerstein.csv",
+  "mode": "separate",
+  "n_train": null,
+  "degree": 3,
+  "ny": 3,
+  "nu": 8
+ }
+}

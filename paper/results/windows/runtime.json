@@ -1,0 +1,299 @@
+{
+ "machine": {
+  "system": "Windows 11",
+  "cpu": "Intel(R) Core(TM) i5-8500 CPU @ 3.00GHz",
+  "machine": "AMD64",
+  "python": "3.14.5",
+  "numpy": "2.3.5"
+ },
+ "n_samples": 20000,
+ "benchmarks": {
+  "dc_motor": {
+   "name": "DC motor",
+   "models": [
+    {
+     "name": "Green \u00b7 Cheapest",
+     "n_terms": 3,
+     "n_add": 2,
+     "n_mult": 4,
+     "pred_processor_ns": 6.0395319999999995,
+     "pred_c_ns": 0.24772836666666648,
+     "pred_python_ns": 344.1586159251864,
+     "meas_c_ns": 3.175553,
+     "meas_python_ns": 210.36019705194968
+    },
+    {
+     "name": "Green \u00b7 \u03b5-constraint",
+     "n_terms": 5,
+     "n_add": 4,
+     "n_mult": 7,
+     "pred_processor_ns": 11.072856,
+     "pred_c_ns": 0.46109418333333296,
+     "pred_python_ns": 633.5149085460594,
+     "meas_c_ns": 5.199065,
+     "meas_python_ns": 368.04075102338226
+    },
+    {
+     "name": "Green \u00b7 Weighted sum (p = 1)",
+     "n_terms": 10,
+     "n_add": 9,
+     "n_mult": 15,
+     "pred_processor_ns": 24.15927,
+     "pred_c_ns": 1.011689999999999,
+     "pred_python_ns": 1384.3068017503986,
+     "meas_c_ns": 10.411169,
+     "meas_python_ns": 692.202440471266
+    },
+    {
+     "name": "Green \u00b7 Tchebycheff (p = \u221e)",
+     "n_terms": 9,
+     "n_add": 8,
+     "n_mult": 13,
+     "pred_processor_ns": 21.139504000000002,
+     "pred_c_ns": 0.8878258166666659,
+     "pred_python_ns": 1212.227493787805,
+     "meas_c_ns": 9.207503,
+     "meas_python_ns": 631.3597094216344
+    },
+    {
+     "name": "Green \u00b7 Most accurate",
+     "n_terms": 12,
+     "n_add": 11,
+     "n_mult": 23,
+     "pred_processor_ns": 34.223634,
+     "pred_c_ns": 1.3968685666666656,
+     "pred_python_ns": 1947.674710892839,
+     "meas_c_ns": 12.489015,
+     "meas_python_ns": 1037.9420884046629
+    }
+   ]
+  },
+  "silverbox": {
+   "name": "Silverbox",
+   "models": [
+    {
+     "name": "Green \u00b7 Cheapest",
+     "n_terms": 4,
+     "n_add": 3,
+     "n_mult": 3,
+     "pred_processor_ns": 6.040674,
+     "pred_c_ns": 0.2685048999999997,
+     "pred_python_ns": 351.83095397483925,
+     "meas_c_ns": 4.239755,
+     "meas_python_ns": 192.45621326476277
+    },
+    {
+     "name": "Green \u00b7 Weighted sum (p = 1)",
+     "n_terms": 8,
+     "n_add": 7,
+     "n_mult": 9,
+     "pred_processor_ns": 16.107322,
+     "pred_c_ns": 0.6952365333333327,
+     "pred_python_ns": 930.5435392165851,
+     "meas_c_ns": 8.485242,
+     "meas_python_ns": 487.1608167054131
+    },
+    {
+     "name": "Green \u00b7 Most accurate",
+     "n_terms": 15,
+     "n_add": 14,
+     "n_mult": 21,
+     "pred_processor_ns": 35.233268,
+     "pred_c_ns": 1.4935607166666653,
+     "pred_python_ns": 2025.4940483461105,
+     "meas_c_ns": 15.681085,
+     "meas_python_ns": 1020.8793516786417
+    }
+   ]
+  },
+  "emps": {
+   "name": "EMPS (positioning system)",
+   "models": [
+    {
+     "name": "Green \u00b7 Cheapest",
+     "n_terms": 3,
+     "n_add": 2,
+     "n_mult": 3,
+     "pred_processor_ns": 5.033324,
+     "pred_c_ns": 0.21336581666666649,
+     "pred_python_ns": 289.356292620873,
+     "meas_c_ns": 3.174284,
+     "meas_python_ns": 180.35142686012858
+    },
+    {
+     "name": "Green \u00b7 Weighted sum (p = 1)",
+     "n_terms": 9,
+     "n_add": 8,
+     "n_mult": 14,
+     "pred_processor_ns": 22.145712,
+     "pred_c_ns": 0.9221883666666659,
+     "pred_python_ns": 1267.0298170921187,
+     "meas_c_ns": 9.726019,
+     "meas_python_ns": 682.505418292776
+    },
+    {
+     "name": "Green \u00b7 Tchebycheff (p = \u221e)",
+     "n_terms": 8,
+     "n_add": 7,
+     "n_mult": 13,
+     "pred_processor_ns": 20.132154,
+     "pred_c_ns": 0.8326867333333327,
+     "pred_python_ns": 1149.7528324338389,
+     "meas_c_ns": 8.507535,
+     "meas_python_ns": 629.8623961889031
+    },
+    {
+     "name": "Green \u00b7 Most accurate",
+     "n_terms": 35,
+     "n_add": 34,
+     "n_mult": 66,
+     "pred_processor_ns": 100.659628,
+     "pred_c_ns": 4.14265713333333,
+     "pred_python_ns": 5741.091824119541,
+     "meas_c_ns": 36.117192,
+     "meas_python_ns": 2872.7805843090655
+    }
+   ]
+  },
+  "lanl_three_story": {
+   "name": "Three-story structure (LANL)",
+   "models": [
+    {
+     "name": "Green \u00b7 Cheapest",
+     "n_terms": 6,
+     "n_add": 5,
+     "n_mult": 6,
+     "pred_processor_ns": 11.073998,
+     "pred_c_ns": 0.4818707166666662,
+     "pred_python_ns": 641.1872465957122,
+     "meas_c_ns": 6.710369,
+     "meas_python_ns": 326.4951704151348
+    },
+    {
+     "name": "Green \u00b7 \u03b5-constraint",
+     "n_terms": 8,
+     "n_add": 7,
+     "n_mult": 8,
+     "pred_processor_ns": 15.101113999999999,
+     "pred_c_ns": 0.6608739833333327,
+     "pred_python_ns": 875.7412159122716,
+     "meas_c_ns": 8.327529,
+     "meas_python_ns": 415.9613632781187
+    },
+    {
+     "name": "Green \u00b7 Weighted sum (p = 1)",
+     "n_terms": 10,
+     "n_add": 9,
+     "n_mult": 10,
+     "pred_processor_ns": 19.128230000000002,
+     "pred_c_ns": 0.8398772499999991,
+     "pred_python_ns": 1110.295185228831,
+     "meas_c_ns": 10.29359,
+     "meas_python_ns": 508.6314498509596
+    },
+    {
+     "name": "Green \u00b7 Tchebycheff (p = \u221e)",
+     "n_terms": 11,
+     "n_add": 10,
+     "n_mult": 11,
+     "pred_processor_ns": 21.141788,
+     "pred_c_ns": 0.9293788833333324,
+     "pred_python_ns": 1227.572169887111,
+     "meas_c_ns": 10.394128,
+     "meas_python_ns": 556.4945031147724
+    },
+    {
+     "name": "Green \u00b7 Most accurate",
+     "n_terms": 29,
+     "n_add": 28,
+     "n_mult": 28,
+     "pred_processor_ns": 56.379624,
+     "pred_c_ns": 2.506045733333331,
+     "pred_python_ns": 3283.755570431833,
+     "meas_c_ns": 20.802283,
+     "meas_python_ns": 1371.9345878874572
+    }
+   ]
+  },
+  "wiener_hammerstein": {
+   "name": "Wiener\u2013Hammerstein",
+   "models": [
+    {
+     "name": "Green \u00b7 Cheapest",
+     "n_terms": 3,
+     "n_add": 2,
+     "n_mult": 3,
+     "pred_processor_ns": 5.033324,
+     "pred_c_ns": 0.21336581666666649,
+     "pred_python_ns": 289.356292620873,
+     "meas_c_ns": 3.22118,
+     "meas_python_ns": 179.2884124641394
+    },
+    {
+     "name": "Green \u00b7 \u03b5-constraint",
+     "n_terms": 5,
+     "n_add": 4,
+     "n_mult": 5,
+     "pred_processor_ns": 9.06044,
+     "pred_c_ns": 0.392369083333333,
+     "pred_python_ns": 523.9102619374324,
+     "meas_c_ns": 5.780559,
+     "meas_python_ns": 278.1956883109621
+    },
+    {
+     "name": "Green \u00b7 Weighted sum (p = 1)",
+     "n_terms": 13,
+     "n_add": 12,
+     "n_mult": 19,
+     "pred_processor_ns": 31.206152,
+     "pred_c_ns": 1.3145574499999988,
+     "pred_python_ns": 1790.9400790295513,
+     "meas_c_ns": 14.12969,
+     "meas_python_ns": 932.3041795551219
+    },
+    {
+     "name": "Green \u00b7 Tchebycheff (p = \u221e)",
+     "n_terms": 11,
+     "n_add": 10,
+     "n_mult": 17,
+     "pred_processor_ns": 27.179036,
+     "pred_c_ns": 1.1355541833333325,
+     "pred_python_ns": 1556.3861097129916,
+     "meas_c_ns": 11.975751,
+     "meas_python_ns": 829.8340075121423
+    },
+    {
+     "name": "Green \u00b7 Most accurate",
+     "n_terms": 57,
+     "n_add": 56,
+     "n_mult": 123,
+     "pred_processor_ns": 180.175184,
+     "pred_c_ns": 7.314382316666661,
+     "pred_python_ns": 10239.266802252667,
+     "meas_c_ns": 58.404242,
+     "meas_python_ns": 5265.412518281461
+    }
+   ]
+  }
+ },
+ "fit": {
+  "C -O2 vs processor prediction": {
+   "intercept_ns": 2.83532771306099,
+   "slope": 0.3159946058155049,
+   "r2": 0.9932940777177736,
+   "spearman": 0.9875776397515529
+  },
+  "C -O2 vs C calibration": {
+   "intercept_ns": 2.5551426074295662,
+   "slope": 7.765392629590298,
+   "r2": 0.9946507368517139,
+   "spearman": 0.9932241671372107
+  },
+  "Python vs Python calibration": {
+   "intercept_ns": 2.5652168989260535,
+   "slope": 0.5053154715609601,
+   "r2": 0.9957322199890525,
+   "spearman": 0.9920948616600791
+  }
+ }
+}

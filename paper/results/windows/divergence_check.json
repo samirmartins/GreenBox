@@ -1,0 +1,131 @@
+{
+ "machine": {
+  "system": "Windows 11",
+  "cpu": "Intel(R) Core(TM) i5-8500 CPU @ 3.00GHz",
+  "machine": "AMD64",
+  "python": "3.14.5",
+  "numpy": "2.3.5"
+ },
+ "checks": {
+  "dc_motor": {
+   "Classical ERR + AIC": {
+    "terms": 43,
+    "free_run_r2_plain_loop": 0.9916973979415389,
+    "free_run_r2_greenbox": 0.9916864710913041,
+    "one_step_r2": 0.9974900700271464
+   },
+   "Classical ERR + BIC": {
+    "terms": 42,
+    "free_run_r2_plain_loop": 0.9919068830532118,
+    "free_run_r2_greenbox": 0.9918904984361642,
+    "one_step_r2": 0.9976253350341282
+   },
+   "SysIdentPy FROLS + AIC": {
+    "terms": 19,
+    "free_run_r2_sysidentpy": 0.9930316500856831,
+    "one_step_r2_sysidentpy": 0.99920822605564
+   },
+   "SysIdentPy FROLS + BIC": {
+    "terms": 19,
+    "free_run_r2_sysidentpy": 0.9930316500856831,
+    "one_step_r2_sysidentpy": 0.99920822605564
+   }
+  },
+  "silverbox": {
+   "Classical ERR + AIC": {
+    "terms": 80,
+    "free_run_r2_plain_loop": 0.9924475218575797,
+    "free_run_r2_greenbox": 0.9924475218575797,
+    "one_step_r2": 0.9996929453880409
+   },
+   "Classical ERR + BIC": {
+    "terms": 28,
+    "free_run_r2_plain_loop": 0.9945929784199177,
+    "free_run_r2_greenbox": 0.9945929784199177,
+    "one_step_r2": 0.9998305932476335
+   },
+   "SysIdentPy FROLS + AIC": {
+    "terms": 40,
+    "free_run_r2_sysidentpy": 0.9945302686828023,
+    "one_step_r2_sysidentpy": 0.9997908845221898
+   },
+   "SysIdentPy FROLS + BIC": {
+    "terms": 28,
+    "free_run_r2_sysidentpy": 0.9945929784199188,
+    "one_step_r2_sysidentpy": 0.9998305932476335
+   }
+  },
+  "emps": {
+   "Classical ERR + AIC": {
+    "terms": 80,
+    "free_run_r2_plain_loop": null,
+    "free_run_r2_greenbox": null,
+    "one_step_r2": 0.999999812062833
+   },
+   "Classical ERR + BIC": {
+    "terms": 79,
+    "free_run_r2_plain_loop": null,
+    "free_run_r2_greenbox": null,
+    "one_step_r2": 0.999999824870749
+   },
+   "SysIdentPy FROLS + AIC": {
+    "terms": 40,
+    "free_run_r2_sysidentpy": -0.673823134512274,
+    "one_step_r2_sysidentpy": 0.9999999350463844
+   },
+   "SysIdentPy FROLS + BIC": {
+    "terms": 13,
+    "free_run_r2_sysidentpy": 0.6437079983336416,
+    "one_step_r2_sysidentpy": 0.9999999948659254
+   }
+  },
+  "lanl_three_story": {
+   "Classical ERR + AIC": {
+    "terms": 36,
+    "free_run_r2_plain_loop": 0.9907866305339897,
+    "free_run_r2_greenbox": 0.9907866305339897,
+    "one_step_r2": 0.9997450967225326
+   },
+   "Classical ERR + BIC": {
+    "terms": 36,
+    "free_run_r2_plain_loop": 0.9907866305339897,
+    "free_run_r2_greenbox": 0.9907866305339897,
+    "one_step_r2": 0.9997450967225326
+   },
+   "SysIdentPy FROLS + AIC": {
+    "terms": 36,
+    "free_run_r2_sysidentpy": 0.9907866305339831,
+    "one_step_r2_sysidentpy": 0.9997450967225326
+   },
+   "SysIdentPy FROLS + BIC": {
+    "terms": 36,
+    "free_run_r2_sysidentpy": 0.9907866305339831,
+    "one_step_r2_sysidentpy": 0.9997450967225326
+   }
+  },
+  "wiener_hammerstein": {
+   "Classical ERR + AIC": {
+    "terms": 77,
+    "free_run_r2_plain_loop": 0.9967816993750666,
+    "free_run_r2_greenbox": 0.9967816993750666,
+    "one_step_r2": 0.999989755123333
+   },
+   "Classical ERR + BIC": {
+    "terms": 57,
+    "free_run_r2_plain_loop": 0.9967241634591588,
+    "free_run_r2_greenbox": 0.9967241634591588,
+    "one_step_r2": 0.9999896984696122
+   },
+   "SysIdentPy FROLS + AIC": {
+    "terms": 40,
+    "free_run_r2_sysidentpy": 0.9965449033466681,
+    "one_step_r2_sysidentpy": 0.9999895500734655
+   },
+   "SysIdentPy FROLS + BIC": {
+    "terms": 31,
+    "free_run_r2_sysidentpy": 0.9958653396205434,
+    "one_step_r2_sysidentpy": 0.9999893694981853
+   }
+  }
+ }
+}

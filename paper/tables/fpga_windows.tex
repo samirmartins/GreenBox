@@ -1,0 +1,14 @@
+\begin{tabular}{llrrrccccccc}
+\toprule
+ & & \multicolumn{2}{c}{Cycles} & & \multicolumn{2}{c}{Fit} & \multicolumn{5}{c}{Methods with a different model (of 6)} \\
+\cmidrule(lr){3-4}\cmidrule(lr){6-7}\cmidrule(lr){8-12}
+Core & Precision & $+$ & $\times$ & $\rho$ & $R^2$ & slope & DC motor & Silverbox & EMPS & LANL three-story & Wiener--Hammerstein \\
+\midrule
+RV32I & float32 & 73 & 424 & 5.81 & 0.992 & 1.41 & 4 & 3 & 1 & 1 & 0 \\
+RV32I & float64 & 117 & 1748 & 14.94 & 0.990 & 1.23 & 4 & 3 & 3 & 0 & 3 \\
+RV32IM & float32 & 73 & 130 & 1.78 & 0.998 & 1.04 & 3 & 3 & 0 & 0 & 1 \\
+RV32IM & float64 & 117 & 235 & 2.01 & 0.997 & 1.02 & 3 & 3 & 0 & 0 & 1 \\
+RV32IMF & float32 & 4 & 3 & 0.75 & 0.997 & 1.10 & 0 & 0 & 2 & 0 & 2 \\
+RV32IMF & float64 & 144 & 260 & 1.81 & 0.996 & 1.01 & 3 & 3 & 0 & 0 & 1 \\
+\bottomrule
+\end{tabular}

@@ -1,0 +1,87 @@
+{
+  "dc_motor": {
+    "NonSysId": {
+      "terms": 12,
+      "val_r2": 0.98906592645155622,
+      "val_rmse_phys": 94.8870441415672,
+      "diverged": false,
+      "seconds": 4.2559867,
+      "nonlinear_model_selected": true
+    },
+    "SITB_nlarx": {
+      "terms": 56,
+      "val_r2": 0.99164829651171116,
+      "val_rmse_phys": 82.9284324278194,
+      "diverged": false,
+      "seconds": 3.0458228
+    }
+  },
+  "silverbox": {
+    "NonSysId": {
+      "terms": 10,
+      "val_r2": 0.85840870709956762,
+      "val_rmse_phys": 0.021003490736666922,
+      "diverged": false,
+      "seconds": 156.3702447,
+      "nonlinear_model_selected": false
+    },
+    "SITB_nlarx": {
+      "terms": 286,
+      "val_r2": 0.98883094431133578,
+      "val_rmse_phys": 0.0058990412633082752,
+      "diverged": false,
+      "seconds": 4.2715403
+    }
+  },
+  "emps": {
+    "NonSysId": {
+      "terms": 3,
+      "val_r2": 0.9788642769720135,
+      "val_rmse_phys": 0.012002180076229427,
+      "diverged": false,
+      "seconds": 6.5998183,
+      "nonlinear_model_selected": false
+    },
+    "SITB_nlarx": {
+      "terms": 220,
+      "val_r2": null,
+      "val_rmse_phys": null,
+      "diverged": true,
+      "seconds": 1.153832
+    }
+  },
+  "lanl_three_story": {
+    "NonSysId": {
+      "terms": 35,
+      "val_r2": 0.98907404350897954,
+      "val_rmse_phys": 0.042791427696474059,
+      "diverged": false,
+      "seconds": 15.7781116,
+      "nonlinear_model_selected": false
+    },
+    "SITB_nlarx": {
+      "terms": 36,
+      "val_r2": 0.99078663053398541,
+      "val_rmse_phys": 0.039294908947267032,
+      "diverged": false,
+      "seconds": 0.4892032
+    }
+  },
+  "wiener_hammerstein": {
+    "NonSysId": {
+      "terms": 9,
+      "val_r2": 0.93745682673181185,
+      "val_rmse_phys": 0.059852528804460681,
+      "diverged": false,
+      "seconds": 87.5678109,
+      "nonlinear_model_selected": false
+    },
+    "SITB_nlarx": {
+      "terms": 364,
+      "val_r2": 0.99680835950337543,
+      "val_rmse_phys": 0.013520711049361828,
+      "diverged": false,
+      "seconds": 5.9571588
+    }
+  }
+}
