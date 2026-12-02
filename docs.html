@@ -5,15 +5,15 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>GreenBox documentation</title>
 <meta name="description" content="GreenBox documentation: what it does, how to use it, the data file format, the Green method, complexity and calibration, and the Python package.">
-<link rel="icon" href="assets/logo.svg" type="image/svg+xml">
-<link rel="stylesheet" href="assets/site.css">
+<link rel="icon" href="assets/logo.svg?v=2" type="image/svg+xml">
+<link rel="stylesheet" href="assets/site.css?v=2">
 </head>
 <body>
 <header class="topnav">
-  <a class="brand" href="./"><img src="assets/logo.svg" alt="">GreenBox</a>
+  <a class="brand" href="./"><img src="assets/logo.svg?v=2" alt="">GreenBox</a>
   <nav>
     <a href="docs.html" class="current">Documentation</a>
-    <a href="dist/GreenBox.html">Run in the browser</a>
+    <a href="dist/GreenBox.html?v=2">Run in the browser</a>
     <a href="https://github.com/thalitanazare/GreenBox/releases/latest">Download</a>
     <a href="https://github.com/thalitanazare/GreenBox">GitHub</a>
   </nav>
@@ -67,7 +67,7 @@
   <section class="box" id="start">
     <h2>Getting started</h2>
     <h3>In the browser (recommended)</h3>
-    <p><a href="dist/GreenBox.html">Open GreenBox in the browser</a>. The interface runs entirely in the web browser with Python compiled to WebAssembly (Pyodide): there is nothing to install, and data files never leave the computer. It works on Windows, macOS and Linux in any recent browser. It needs an internet connection the first time to fetch Pyodide and Plotly from their CDNs.</p>
+    <p><a href="dist/GreenBox.html?v=2">Open GreenBox in the browser</a>. The interface runs entirely in the web browser with Python compiled to WebAssembly (Pyodide): there is nothing to install, and data files never leave the computer. It works on Windows, macOS and Linux in any recent browser. It needs an internet connection the first time to fetch Pyodide and Plotly from their CDNs.</p>
     <p>The same app is a single file, <a href="https://github.com/thalitanazare/GreenBox/blob/main/dist/GreenBox.html"><code>dist/GreenBox.html</code></a>: download it and open it by double-clicking. The file can be shared directly (e-mail, cloud drive).</p>
     <h3>Offline, with no internet at all</h3>
     <p>Run <code>python tools/build_offline.py</code> to create <code>dist/GreenBox-offline/</code> and <code>dist/GreenBox-offline.zip</code> (~13 MB). Unzip, keep the <code>lib</code> folder next to <code>GreenBox.html</code>, and double-click it. Python, NumPy and Plotly are bundled; only <code>.mat</code> files need internet (SciPy is not bundled; use CSV instead). Tested offline in Edge (Chromium) and WebKit (Safari engine) on macOS. Phones are not supported for local files: mobile browsers do not run JavaScript from local HTML files reliably.</p>

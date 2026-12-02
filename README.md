@@ -3,7 +3,7 @@
 <h3 align="center">Models that are accurate and cheap to run.</h3>
 
 <p align="center">
-  <a href="https://thalitanazare.github.io/GreenBox/dist/GreenBox.html"><b>▶ Run in the browser</b></a> &nbsp;·&nbsp;
+  <a href="https://thalitanazare.github.io/GreenBox/dist/GreenBox.html?v=2"><b>▶ Run in the browser</b></a> &nbsp;·&nbsp;
   <a href="https://thalitanazare.github.io/GreenBox/docs.html"><b>📖 Documentation</b></a> &nbsp;·&nbsp;
   <a href="https://github.com/thalitanazare/GreenBox/releases/latest"><b>⬇ Download for Windows</b></a>
 </p>
@@ -21,7 +21,7 @@ GreenBox learns dynamic models of a system from measured input and output data. 
 
 ## Quick start
 
-- **Browser**: [open the app](https://thalitanazare.github.io/GreenBox/dist/GreenBox.html), load the *DC motor* example and press *Run identification*.
+- **Browser**: [open the app](https://thalitanazare.github.io/GreenBox/dist/GreenBox.html?v=2), load the *DC motor* example and press *Run identification*.
 - **Windows**: download `GreenBox-Setup.exe` from the [latest release](https://github.com/thalitanazare/GreenBox/releases/latest). It runs offline.
 - **Python**: `pip install git+https://github.com/thalitanazare/GreenBox`
 
