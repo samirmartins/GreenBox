@@ -10,7 +10,7 @@ Open [`dist/GreenBox.html`](dist/GreenBox.html) by double-clicking it. It works 
 
 **Offline version (no internet at all):** run `python tools/build_offline.py` to create `dist/GreenBox-offline/` and `dist/GreenBox-offline.zip` (~13 MB). Unzip, keep the `lib` folder next to `GreenBox.html`, and double-click it. Python, NumPy and Plotly are bundled; only `.mat` files need internet (SciPy is not bundled; use CSV instead). Tested offline in Edge (Chromium) and WebKit (Safari engine) on macOS. Phones are not supported for local files: mobile browsers do not run JavaScript from local HTML files reliably.
 
-**Desktop application (Windows):** download `GreenBox-Setup.exe` (installer) or `GreenBox-Windows.zip` (portable) from the GreenBox record on Zenodo (https://doi.org/10.5281/zenodo.23687749). The desktop application runs the same interface with native Python and needs no internet. To build it from source, see [`desktop/README.md`](desktop/README.md).
+**Desktop application (Windows):** download `GreenBox-Setup.exe` (installer) or `GreenBox-Windows.zip` (portable) from the [latest release](https://github.com/thalitanazare/GreenBox/releases/latest) on GitHub. The desktop application runs the same interface with native Python and needs no internet. To build it from source, see [`desktop/README.md`](desktop/README.md).
 
 The workflow has five steps:
 
@@ -97,6 +97,10 @@ python tools/build_web.py     # rebuild dist/GreenBox.html after changing web/ o
 ```
 
 The single-file app is assembled from `web/index.html`, `web/style.css`, `web/app.js`, `web/worker.js` and the `greenbox/` sources. Commit the rebuilt `dist/GreenBox.html`; CI checks that it is up to date.
+
+## Paper results
+
+The experiment scripts, archived results, tables and figures of the GreenBox paper are in [`paper/`](paper/). See [`paper/reproduction.md`](paper/reproduction.md) for how to reanalyse the archived results or repeat the experiments.
 
 ## Reference
 

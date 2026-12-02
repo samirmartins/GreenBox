@@ -1,0 +1,48 @@
+name: release
+
+# Builds the Windows installer and publishes it on the GitHub Releases page.
+# Publish a version:  git tag v0.2.0 && git push origin v0.2.0
+# (Run workflow by hand from the Actions tab to only build and download the artifact.)
+
+on:
+  push:
+    tags: ["v*"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install numpy scipy pywebview pyinstaller certifi
+      - name: Build the application (gcc compiles the calibration benchmark)
+        run: python desktop/build.py
+      - name: Self-test
+        shell: bash
+        run: |
+          GREENBOX_SELFTEST="$PWD/selftest.json" desktop/dist/GreenBox/GreenBox.exe
+          python -c "import json,sys; r=json.load(open('selftest.json',encoding='utf-8')); print(r.get('calibration_engine')); sys.exit(0 if r.get('ready') else 1)"
+      - name: Build the installer
+        shell: bash
+        run: |
+          version="${GITHUB_REF_NAME#v}"; [[ "$GITHUB_REF_TYPE" == tag ]] || version=0.0.0-dev
+          iscc "//DAppVersion=$version" desktop/installer.iss
+      - uses: actions/upload-artifact@v4
+        with:
+          name: GreenBox-Windows
+          path: |
+            desktop/dist/GreenBox-Setup.exe
+            desktop/dist/GreenBox-Windows.zip
+      - name: Publish on the Releases page
+        if: github.ref_type == 'tag'
+        uses: softprops/action-gh-release@v2
+        with:
+          files: |
+            desktop/dist/GreenBox-Setup.exe
+            desktop/dist/GreenBox-Windows.zip

@@ -6,7 +6,7 @@ The browser version (`dist/GreenBox.html`) and this application share the same i
 
 ## Installing on Windows
 
-1. Download `GreenBox-Setup.exe` from the GreenBox record on Zenodo (https://doi.org/10.5281/zenodo.23687749).
+1. Download `GreenBox-Setup.exe` from the [latest release](https://github.com/thalitanazare/GreenBox/releases/latest) on GitHub.
 2. Run it. No administrator rights are needed; it installs GreenBox for your user and adds it to the Start menu (and, if you tick the option, to the desktop).
 3. **First launch:** the installer is not signed with a code-signing certificate, so Windows SmartScreen may show *Windows protected your PC*. Click **More info**, then **Run anyway**.
 
