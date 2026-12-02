@@ -1,0 +1,234 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GreenBox documentation</title>
+<meta name="description" content="GreenBox documentation: what it does, how to use it, the data file format, the Green method, complexity and calibration, and the Python package.">
+<link rel="icon" href="assets/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+<header class="topnav">
+  <a class="brand" href="./"><img src="assets/logo.svg" alt="">GreenBox</a>
+  <nav>
+    <a href="docs.html" class="current">Documentation</a>
+    <a href="dist/GreenBox.html">Run in the browser</a>
+    <a href="https://github.com/thalitanazare/GreenBox/releases/latest">Download</a>
+    <a href="https://github.com/thalitanazare/GreenBox">GitHub</a>
+  </nav>
+</header>
+
+<div class="docs">
+<aside class="toc">
+  <p>Start</p>
+  <ol>
+    <li><a href="#what">What GreenBox does</a></li>
+    <li><a href="#start">Getting started</a></li>
+  </ol>
+  <p>Use</p>
+  <ol>
+    <li><a href="#workflow">The five steps</a></li>
+    <li><a href="#data">Data file format</a></li>
+    <li><a href="#results">Reading the results</a></li>
+  </ol>
+  <p>Method</p>
+  <ol>
+    <li><a href="#green">Green models</a></li>
+    <li class="sub"><a href="#size">Model size</a></li>
+    <li class="sub"><a href="#search">Structure search</a></li>
+    <li class="sub"><a href="#linearity">Linearity check</a></li>
+    <li class="sub"><a href="#noise">NARMAX and ARMAX</a></li>
+    <li class="sub"><a href="#classical">Classical procedure</a></li>
+    <li><a href="#complexity">Complexity</a></li>
+    <li class="sub"><a href="#calibration">Calibration</a></li>
+    <li class="sub"><a href="#carbon">Carbon</a></li>
+  </ol>
+  <p>More</p>
+  <ol>
+    <li><a href="#python">Python package</a></li>
+    <li><a href="#tests">Tests</a></li>
+    <li><a href="#development">Development</a></li>
+    <li><a href="#paper">Paper results</a></li>
+    <li><a href="#references">Citation and references</a></li>
+  </ol>
+</aside>
+
+<main class="doc-body">
+  <h1>GreenBox documentation</h1>
+  <p class="intro">Everything about using GreenBox, from your first run to the method behind it.</p>
+
+  <section class="box" id="what">
+    <h2>What GreenBox does</h2>
+    <p>GreenBox identifies polynomial models (NARMAX, NARX, ARX, ARMAX, FIR and truncated Volterra) from input/output data and selects them by a <strong>Green</strong> criterion that trades prediction error against arithmetic complexity, the cost of evaluating the model at every sample.</p>
+    <p>Besides the most accurate model, GreenBox gives a menu of <strong>Green models</strong>: one per decision method on the Pareto front of accuracy and complexity. A Green model often reaches almost the same accuracy with far fewer additions and multiplications, which saves computation, energy and CO₂e wherever the model runs.</p>
+  </section>
+
+  <section class="box" id="start">
+    <h2>Getting started</h2>
+    <h3>In the browser (recommended)</h3>
+    <p><a href="dist/GreenBox.html">Open GreenBox in the browser</a>. The interface runs entirely in the web browser with Python compiled to WebAssembly (Pyodide): there is nothing to install, and data files never leave the computer. It works on Windows, macOS and Linux in any recent browser. It needs an internet connection the first time to fetch Pyodide and Plotly from their CDNs.</p>
+    <p>The same app is a single file, <a href="https://github.com/thalitanazare/GreenBox/blob/main/dist/GreenBox.html"><code>dist/GreenBox.html</code></a>: download it and open it by double-clicking. The file can be shared directly (e-mail, cloud drive).</p>
+    <h3>Offline, with no internet at all</h3>
+    <p>Run <code>python tools/build_offline.py</code> to create <code>dist/GreenBox-offline/</code> and <code>dist/GreenBox-offline.zip</code> (~13 MB). Unzip, keep the <code>lib</code> folder next to <code>GreenBox.html</code>, and double-click it. Python, NumPy and Plotly are bundled; only <code>.mat</code> files need internet (SciPy is not bundled; use CSV instead). Tested offline in Edge (Chromium) and WebKit (Safari engine) on macOS. Phones are not supported for local files: mobile browsers do not run JavaScript from local HTML files reliably.</p>
+    <h3>Desktop application (Windows)</h3>
+    <p>Download <code>GreenBox-Setup.exe</code> (installer) or <code>GreenBox-Windows.zip</code> (portable) from the <a href="https://github.com/thalitanazare/GreenBox/releases/latest">latest release</a>. The desktop application runs the same interface with native Python and needs no internet. The installer is not signed, so on the first launch Windows SmartScreen may show <em>Windows protected your PC</em>: click <strong>More info</strong>, then <strong>Run anyway</strong>. To build it from source, see <a href="https://github.com/thalitanazare/GreenBox/blob/main/desktop/README.md"><code>desktop/README.md</code></a>.</p>
+    <h3>Python package</h3>
+    <p>The algorithms can be used from Python without the interface: see <a href="#python">Python package</a>.</p>
+  </section>
+
+  <section class="box" id="workflow">
+    <h2>The five steps</h2>
+    <ol>
+      <li><strong>Data</strong>: CSV/TXT/DAT or <code>.mat</code>. Use one record split into estimation and validation, or a separate validation record. Optional cut, decimation and normalisation. Five examples are built in: DC motor, Silverbox, EMPS, three-story structure and Wiener–Hammerstein.</li>
+      <li><strong>Model structure</strong>: family, nonlinearity degree, lags of y, u and e, u(k) feed-through, constant term.</li>
+      <li><strong>Complexity</strong>: how a multiplication is weighted against an addition (see <a href="#complexity">Complexity</a>), including calibration on your own computer.</li>
+      <li><strong>Identification</strong>: one Green model per decision method on the Pareto set (cheapest, ε-constraint, weighted sum, Euclidean, Tchebycheff, most accurate), and for the weighted methods one per accuracy weight w<sub>E</sub> in a chosen range. Noise models use extended least squares.</li>
+      <li><strong>Results</strong>: free-run validation, complexity vs. NRMSE with the Pareto front, every distinct Green model with the methods and weights that picked it (or the models of one method), the model equation, residual correlation tests, and CSV/JSON export.</li>
+    </ol>
+    <div class="note">New to GreenBox? Load the <em>DC motor</em> example on the Data step, keep the defaults and press <em>Run identification</em>.</div>
+  </section>
+
+  <section class="box" id="data">
+    <h2>Data file format</h2>
+    <p><strong>One signal per column, one sample per row</strong>, sampled at a constant rate. A file needs at least two columns: the input u(k) and the output y(k). Other columns (time, other sensors) may be present; you choose which column is the input and which is the output under <em>Signals</em>.</p>
+<pre><code>u,y
+0.00,-0.013
+1.00,-0.011
+1.00, 0.042
+…</code></pre>
+    <ul>
+      <li><strong>Header (recommended):</strong> a first line with the column names, e.g. <code>u,y</code> or <code>voltage,speed</code>. Without a header the columns are called col1, col2, …</li>
+      <li><strong>Separator:</strong> comma, semicolon, tab or spaces. With a semicolon or tab the decimal mark can be a comma (<code>1,5;2,25</code>, as saved by Excel in Portuguese or other European languages).</li>
+      <li><strong>Files:</strong> .csv, .txt, .dat, .tsv (UTF-8, UTF-16 or Latin-1) or MATLAB .mat (each vector or matrix column becomes a signal). Excel files (.xlsx) are not read: use <em>File → Save as → CSV</em>.</li>
+      <li><strong>Ignored lines:</strong> lines starting with # or %, and text lines such as a units line under the header. Empty cells and NaN are treated as missing; samples where u or y is missing are dropped.</li>
+      <li><strong>Validation:</strong> either one record that GreenBox splits in two (<em>One record, split in two</em>), or separate estimation and validation records, in the same file (e.g. columns <code>uEst,yEst,uVal,yVal</code>, which may have different lengths) or in two files.</li>
+      <li>Only single-input, single-output (SISO) models are identified. If the signals are stored in rows instead of columns, GreenBox transposes them.</li>
+    </ul>
+  </section>
+
+  <section class="box" id="results">
+    <h2>Reading the results</h2>
+    <p>The results report the change in complexity and in validation NRMSE of every Green model relative to the most accurate Green model of the run. Click a row of the summary table to inspect that model: its free-run simulation on the validation data, its place on the complexity–error plane and the Pareto front, its equation (process and, for NARMAX/ARMAX, noise) and the residual correlation tests.</p>
+    <p>Every figure, table and equation can be exported (CSV, PDF, SVG, PNG), and <em>Save results…</em> writes the whole run as CSV/JSON.</p>
+  </section>
+
+  <section class="box" id="green">
+    <h2>Green models</h2>
+    <p>Terms are ranked with forward orthogonal least squares, a Householder QR with column pivoting on the Error Reduction Ratio (ERR).</p>
+    <p><em>Hold-out simulation (default).</em> For every structure the Green structure search visits, candidate models come from several term orders ranked on the first part of the estimation data: ERR, ERR per unit of cost, the classical Green order, and the most accurate of these with terms removed one by one (backward elimination, by error and by error per unit of cost saved). Each candidate is simulated in free run on the held-out part. It is <strong>admissible</strong> when it does not diverge and reaches the minimum hold-out R² of Green models (default 0.75). The hold-out NRMSE E and the complexity C are scaled to 0–1 over the admissible candidates (Ê, Ĉ), and each selected decision method on the Pareto set (Chankong &amp; Haimes, 1983) picks one Green model:</p>
+    <table>
+      <tr><th>Method</th><th>Chooses the admissible candidate that minimises</th></tr>
+      <tr><td>Cheapest</td><td>Ĉ</td></tr>
+      <tr><td>ε-constraint</td><td>Ĉ subject to Ê ≤ ε (default ε = 0.5)</td></tr>
+      <tr><td>Weighted sum (p = 1)</td><td>w<sub>E</sub>Ê + w<sub>C</sub>Ĉ</td></tr>
+      <tr><td>Euclidean (p = 2)</td><td>√((w<sub>E</sub>Ê)² + (w<sub>C</sub>Ĉ)²)</td></tr>
+      <tr><td>Tchebycheff (p = ∞)</td><td>max(w<sub>E</sub>Ê, w<sub>C</sub>Ĉ)</td></tr>
+      <tr><td>Most accurate</td><td>Ê</td></tr>
+    </table>
+    <p>with w<sub>C</sub> = 1 − w<sub>E</sub> and equal weights by default (w<sub>E</sub> = 0.5). A range of weights (from, to, step; <code>green_weights</code> in scripts) gives one model per weight for the p = 1, 2, ∞ methods. A candidate picked by several methods or weights is one model (same <code>model_key</code>). Every method returns a Pareto-optimal candidate; the cheapest and the most accurate bound the others. The chosen model is re-estimated on all estimation data and must stay bounded in free run over it. Validation data are never used for any choice.</p>
+
+    <h3 id="size">Model size</h3>
+    <p>Candidate terms are ranked by ERR. The number of terms is chosen by <em>free-run simulation</em> on a hold-out part of the estimation data: the last 30 % is held out, terms are ranked on the rest, and each candidate is scored by the worse of two free-run R² values, on the hold-out and on a window spanning the end of the fitted part and the hold-out. The validation data are never used for any choice. Candidate terms that are linear combinations of the terms already selected (e.g. u² = u for a 0/1 input) are skipped unless "Keep linearly dependent candidate terms" is ticked (classical procedure).</p>
+
+    <h3 id="search">Structure search</h3>
+    <p>The automatic search uses the estimation data only: a scan of linear models with 1 to 100 lags locates the memory of the system, then a hill climb on a lag ladder (1–6, 8, 10, 12, 15, 20, 25, 30, 40, …) for every degree keeps the structure that simulates the hold-out part of the estimation data best (the simplest one within 5 %). Hold-out = the last 30 % of the estimation data by default; the validation data are never used for any choice.</p>
+
+    <h3 id="linearity">Linearity check</h3>
+    <p>Before choosing a model family it helps to know whether the system is linear. GreenBox compares the best linear model with the best nonlinear polynomial model (free-run R² on the hold-out estimation data) and runs the Billings–Voon correlation test r<sub>y′y′²</sub>, with Bartlett's variance for the confidence band. The verdict is <em>linear</em>, <em>weakly nonlinear</em> or <em>nonlinear</em>, and a warning appears when a linear family (ARX, ARMAX, FIR) is used on a nonlinear system. On the examples: DC motor, nonlinear (the nonlinear model removes 91 % of the linear model's error); Silverbox, nonlinear.</p>
+
+    <h3 id="noise">NARMAX and ARMAX</h3>
+    <p>The e(k) terms form the noise model. They are estimated by extended least squares to remove bias from the process parameters, set to zero in free-run simulation, and therefore not counted in the complexity. The interface shows the process and noise equations separately.</p>
+
+    <h3 id="classical">Classical procedure</h3>
+    <p>With <code>green_selection = "classical"</code>:</p>
+    <ul>
+      <li>term order: J = w<sub>E</sub>(1 − ERR<sub>norm</sub>) + w<sub>C</sub>·C<sub>norm</sub>, at each step</li>
+      <li>model size: J = w<sub>E</sub>·ERRloss<sub>norm</sub> + w<sub>C</sub>·C<sub>norm</sub>, over k terms</li>
+    </ul>
+    <p>The one-step ERR can look almost perfect for models that drift or diverge in simulation, which is why the hold-out choice is the default. For scripts, <code>run(..., {"run_standard": True})</code> still adds the classical reference model of the original Green-Box (ERR ranking, size by simulation or by AIC/BIC/FPE), which then becomes the reference; the interface does not use it.</p>
+  </section>
+
+  <section class="box" id="complexity">
+    <h2>Complexity</h2>
+    <p>A model with <em>a</em> additions and <em>b</em> multiplications per sample costs <strong>C = a·c<sub>+</sub> + b·c<sub>×</sub></strong>. Because C is min-max normalised, only ρ = c<sub>×</sub>/c<sub>+</sub> affects which model is selected. Available cost models for B-bit operands (an addition costs B bit operations):</p>
+    <table>
+      <tr><th>Cost model</th><th>Multiplication M(B)</th><th>ρ at B = 64</th></tr>
+      <tr><td>Karatsuba (original Green-Box)</td><td>B<sup>1.585</sup></td><td>11.4</td></tr>
+      <tr><td>Schoolbook</td><td>B²</td><td>64</td></tr>
+      <tr><td>Toom-Cook 3-way</td><td>B<sup>log 5 / log 3</sup></td><td>6.9</td></tr>
+      <tr><td>Schönhage–Strassen</td><td>B·log₂B·log₂log₂B</td><td>15.5</td></tr>
+      <tr><td>Uniform operation count (default)</td><td>–</td><td>1</td></tr>
+      <tr><td><strong>Calibrated on this computer</strong></td><td>measured t<sub>×</sub></td><td>measured</td></tr>
+    </table>
+
+    <h3 id="calibration">Calibration</h3>
+    <p>The default, <em>processor arithmetic</em>, measures the cost of one 64-bit floating-point addition and one multiplication on the processor of the computer running GreenBox: a chain of dependent operations gives the latency t<sub>+</sub> and t<sub>×</sub> (on an Apple M2: 0.86 and 1.15 ns, ρ ≈ 1.33). In the browser the chain is WebAssembly, translated by the browser into native instructions (same values in any browser); the desktop application runs it as native machine code compiled in C when the application is built, so it works offline and needs no compiler on the user's computer. The optional <em>model evaluation</em> engines time whole polynomials in Python or JavaScript and fit t = t<sub>0</sub> + t<sub>+</sub>a + t<sub>×</sub>b, so their costs also include the interpreter's work. From a terminal, <code>python -m greenbox.calibration --pure</code> gives the pure cost natively (needs a C compiler).</p>
+
+    <h3 id="carbon">Carbon</h3>
+    <p>Carbon per sample is the estimated execution time multiplied by an emission rate (default 121.81 mgCO₂e/min, from the Green Algorithms calculator). Calibrated costs are already times. Theoretical costs are anchored to a reference multiplication time. Both are estimates, not measured energy.</p>
+  </section>
+
+  <section class="box" id="python">
+    <h2>Python package</h2>
+    <p>The algorithms live in <a href="https://github.com/thalitanazare/GreenBox/tree/main/greenbox"><code>greenbox/</code></a>, which depends only on NumPy, and can be used without the interface. Install it from GitHub:</p>
+<pre><code>pip install git+https://github.com/thalitanazare/GreenBox</code></pre>
+<pre><code>from greenbox import run
+
+result = run({"family": "NARX", "degree": 2, "lag_y": 2, "lag_u": 2,
+              "green_methods": ["cheapest", "epsilon", "tchebycheff", "accurate"], "green_weights": [0.25, 0.5, 0.75],
+              "cost_model": "karatsuba"},
+             u_train, y_train, u_val, y_val, continuation=True)</code></pre>
+    <p>For <code>.mat</code> files install the optional SciPy dependency: <code>pip install "greenbox[mat] @ git+https://github.com/thalitanazare/GreenBox"</code>.</p>
+  </section>
+
+  <section class="box" id="tests">
+    <h2>Tests</h2>
+    <p><a href="https://github.com/thalitanazare/GreenBox/tree/main/tests"><code>tests/</code></a> contains unit tests, regression tests that keep the classical procedure (ERR ranking, AIC size, classical Green choice) producing the same models on the bundled examples, and an identification battery.</p>
+    <p>The battery, <code>tests/battery.py</code>, holds the bundled examples and synthetic systems with known equations (linear and nonlinear, first and second order, low and high measurement noise, coloured noise, FIR and Volterra, step, white, binary and multisine inputs, few and many samples, a lightly damped system prone to divergence, a non-polynomial tank), all run with the interface's default settings. <code>python tools/run_battery.py</code> prints the results table; <code>tests/test_battery.py</code> checks that the most accurate Green model is accurate and finds the true terms, that no Green model diverges, costs more than it or falls below the minimum accuracy, and that every decision method picks a Pareto-optimal candidate.</p>
+  </section>
+
+  <section class="box" id="development">
+    <h2>Development</h2>
+<pre><code>python -m venv .venv &amp;&amp; source .venv/bin/activate
+pip install -e ".[dev]"
+pytest                        # unit, regression and battery tests (about 15 min)
+python tools/build_web.py     # rebuild dist/GreenBox.html after changing web/ or greenbox/</code></pre>
+    <p>The single-file app is assembled from <code>web/index.html</code>, <code>web/style.css</code>, <code>web/app.js</code>, <code>web/worker.js</code> and the <code>greenbox/</code> sources. Commit the rebuilt <code>dist/GreenBox.html</code>.</p>
+  </section>
+
+  <section class="box" id="paper">
+    <h2>Paper results</h2>
+    <p>The experiment scripts, archived results, tables and figures of the GreenBox paper are in <a href="https://github.com/thalitanazare/GreenBox/tree/main/paper"><code>paper/</code></a>. See <a href="https://github.com/thalitanazare/GreenBox/blob/main/paper/reproduction.md"><code>paper/reproduction.md</code></a> for how to reanalyse the archived results or repeat the experiments.</p>
+  </section>
+
+  <section class="box" id="references">
+    <h2>Citation and references</h2>
+    <p>Please cite the software as described in <a href="https://github.com/thalitanazare/GreenBox/blob/main/CITATION.cff"><code>CITATION.cff</code></a> (GitHub shows it under <em>Cite this repository</em>), giving the release you used.</p>
+    <p>T. Nazaré, K. Mahmoodi and E. Nepomuceno, "Green-Box System Identification and Carbon Footprint Analysis for Sustainable Computing", <em>OCEANS 2023 – Limerick</em>, IEEE, 2023.</p>
+    <h3>Example data</h3>
+    <ul>
+      <li>DC motor: the case study distributed with SysIdentPy (Lacerda et al., JOSS 2020).</li>
+      <li>Silverbox (nonlinearbenchmark.org; Wigren &amp; Schoukens, ECC 2013): estimation = first 10 000 samples of the filtered-Gaussian segment, validation = first 20 000 samples of the multisine part.</li>
+      <li>EMPS robot-joint positioning system (nonlinearbenchmark.org; Janot, Gautier &amp; Brunot, Nonlinear System Identification Benchmarks Workshop 2019): decimated from 1 kHz to 100 Hz.</li>
+      <li>Wiener–Hammerstein (nonlinearbenchmark.org; Schoukens, Suykens &amp; Ljung, SYSID 2009): estimation = first 10 000 samples of the estimation record, validation = first 20 000 samples of the test record.</li>
+      <li>LANL three-story structure (Figueiredo et al., Los Alamos National Laboratory report LA-14393, 2009): undamaged-state tests 1 and 2.</li>
+    </ul>
+  </section>
+</main>
+</div>
+
+<footer>GreenBox is open source under the MIT licence · <a href="./">Home</a> · <a href="https://github.com/thalitanazare/GreenBox">GitHub</a></footer>
+<script>
+// highlight the section being read in the table of contents
+const links = [...document.querySelectorAll('.toc a')];
+const targets = links.map((a) => document.querySelector(a.getAttribute('href')));
+const mark = () => {
+  let cur = 0;
+  targets.forEach((t, i) => { if (t && t.getBoundingClientRect().top < 120) cur = i; });
+  links.forEach((a, i) => a.classList.toggle('active', i === cur));
+};
+addEventListener('scroll', mark, { passive: true }); mark();
+</script>
+</body>
+</html>
