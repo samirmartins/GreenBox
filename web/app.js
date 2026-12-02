@@ -157,6 +157,9 @@ $$("[data-back]").forEach((b) => b.addEventListener("click", () => goto(learnRet
 // Plots have their own fixed palette on a white background, independent of the page theme
 const PLOT = { "--text": "#1C0118", "--muted": "#4f5450", "--border": "#dbe2d8", "--surface": "#ffffff",
   "--data": "#1C0118", "--contrast": "#D34E24", "--sage": "#BDC4A7" };
+// outline of the marker of the selected model (orange, as the selected row of the table)
+const selLine = (isSel) => (isSel ? { color: "#F08A24", width: 1.6 } : { color: css("--surface"), width: 1 });
+const selLines = (flags) => ({ color: flags.map((f) => selLine(f).color), width: flags.map((f) => selLine(f).width) });
 function css(name) { return PLOT[name] ?? getComputedStyle(document.documentElement).getPropertyValue(name).trim(); }
 function layout(extra = {}) {
   const grid = css("--border");
@@ -857,7 +860,7 @@ function renderTradeoff() {
     x: greens.map((m) => m.complexity), y: greens.map((m) => m.metrics.NRMSE), mode: "markers", name: "Green",
     text: gs.map((g) => `Green · ${chosenBy(g.members)}<br>${g.m.n_terms} terms`),
     marker: { size: greens.map((m) => (modelKey(m) === selKey ? 15 : 10)), color: greens.map(modelColor),
-      line: { color: css("--surface"), width: 1 } },
+      line: selLines(greens.map((m) => modelKey(m) === selKey)) },
     hovertemplate: "%{text}<br>C = %{x:.4g}<br>NRMSE = %{y:.4g}<extra></extra>",
   });
   plot("plot-trade", traces, { xaxis: { title: { text: `complexity per sample (${unitLabel(R.cost_model.unit)})` } },
@@ -887,12 +890,12 @@ function renderPareto() {
   const hover = (g) => `${chosenBy(g.members)}<br>${g.m.n_terms} terms<br>C = %{x:.4g}<br>test error = %{y:.4g}<extra></extra>`;
   if (gs.length <= 6) {  // one legend entry per model
     traces.push(...gs.map((g) => ({ x: [g.m.complexity], y: [err(g.m.holdout_r2)], mode: "markers", name: chosenBy(g.members, false),
-      marker: { size: modelKey(g.m) === selKey ? 16 : 11, color: modelColor(g.m), line: { color: css("--surface"), width: 1 } },
+      marker: { size: modelKey(g.m) === selKey ? 16 : 11, color: modelColor(g.m), line: selLine(modelKey(g.m) === selKey) },
       hovertemplate: hover(g) })));
   } else {  // many models (several weights): one legend entry, the methods on hover
     traces.push({ x: gs.map((g) => g.m.complexity), y: gs.map((g) => err(g.m.holdout_r2)), mode: "markers", name: "Green models (methods on hover)",
       marker: { size: gs.map((g) => (modelKey(g.m) === selKey ? 16 : 11)), color: gs.map((g) => modelColor(g.m)),
-        line: { color: css("--surface"), width: 1 } },
+        line: selLines(gs.map((g) => modelKey(g.m) === selKey)) },
       text: gs.map((g) => chosenBy(g.members)), hovertemplate: "%{text}<br>C = %{x:.4g}<br>test error = %{y:.4g}<extra></extra>" });
   }
   plot("plot-sweep", traces, { xaxis: { title: { text: `complexity per sample (${unitLabel(R.cost_model.unit)})` } },
@@ -1056,7 +1059,7 @@ function drawDemo() {
     { x: f.complexity, y: f.error, mode: "lines+markers", name: "Pareto front", line: { shape: "hv", color: css("--muted"), dash: "dot", width: 1.2 },
       marker: { color: css("--muted"), size: 6 }, hoverinfo: "skip" },
     { x: [m.complexity], y: [Math.sqrt(Math.max(1 - m.holdout_r2, 0))], mode: "markers", name: METHODS[key].label,
-      marker: { size: 16, color: modelColor(m), line: { color: css("--text"), width: 1.5 } } },
+      marker: { size: 16, color: modelColor(m), line: selLine(true) } },
   ], { xaxis: { title: { text: "operations per sample" } }, yaxis: { title: { text: "test error E = √(1 − R²)" } } });
   const x = DEMO.y_val.map((_, i) => i + DEMO.offset);
   plot("plot-demo-sim", [
