@@ -1,10 +1,10 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="-14 -10 308 84" role="img" aria-label="GreenBox">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 217 64" role="img" aria-label="GreenBox">
   <title>GreenBox</title>
-  <!-- white background so the logo stays visible in dark mode (GitHub) -->
-  <rect x="-14" y="-10" width="308" height="84" rx="12" fill="#ffffff"/>
+  <!-- white background, fitted to the drawing, so the logo stays visible in dark mode (GitHub) -->
+  <rect x="0" y="0" width="217" height="64" fill="#ffffff"/>
   <!-- phase portrait of a nonlinear system: hysteresis loop with measured samples -->
   <path d="M32 7V57M7 32H57" stroke="#BDC4A7" stroke-width="1.6"/>
   <path d="M10 50C24 50 30 14 54 14C40 14 34 50 10 50Z" fill="none" stroke="#2A7F62" stroke-width="3.2" stroke-linejoin="round"/>
   <g fill="#376996"><circle cx="10" cy="50" r="3"/><circle cx="54" cy="14" r="3"/><circle cx="25.5" cy="38" r="3"/><circle cx="38.5" cy="26" r="3"/></g>
-  <text x="72" y="43" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="32" font-weight="600" letter-spacing="-0.3" fill="#2A7F62">Green<tspan fill="#1C0118">Box</tspan></text>
+  <text x="72" y="43" textLength="138" lengthAdjust="spacingAndGlyphs" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="32" font-weight="600" letter-spacing="-0.3" fill="#2A7F62">Green<tspan fill="#1C0118">Box</tspan></text>
 </svg>

@@ -40,7 +40,7 @@ footer a { color: var(--guide); }
 /* ---------- landing page ---------- */
 .landing { max-width: 1100px; margin: 0 auto; padding: 48px 20px 0; }
 .hero { text-align: center; }
-.hero .wordmark { width: min(380px, 85%); height: auto; }
+.hero .wordmark { width: min(280px, 80%); height: auto; }
 .hero h1 { font-size: clamp(2rem, 4.5vw, 3rem); line-height: 1.12; letter-spacing: -.02em; margin: 26px 0 14px; }
 .hero h1 span { color: #9fd4bf; }
 .hero .lead { font-size: 1.2rem; max-width: 720px; margin: 0 auto; color: var(--on-dark-muted); }

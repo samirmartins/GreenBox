@@ -1,4 +1,4 @@
-<p align="center"><img src="assets/logo-wordmark.svg" alt="GreenBox" width="380"></p>
+<p align="center"><img src="assets/logo-wordmark.svg" alt="GreenBox" width="280"></p>
 
 <h3 align="center">Models that are accurate and cheap to run.</h3>
 
