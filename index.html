@@ -6,7 +6,7 @@
 <title>GreenBox</title>
 <meta name="description" content="GreenBox finds system models that are accurate and cheap to run: polynomial system identification (NARMAX, NARX, ARX, ARMAX, FIR, Volterra) that trades prediction error against arithmetic operations.">
 <link rel="icon" href="assets/logo.svg?v=2" type="image/svg+xml">
-<link rel="stylesheet" href="assets/site.css?v=3">
+<link rel="stylesheet" href="assets/site.css?v=4">
 </head>
 <body>
 <header class="topnav">
@@ -22,18 +22,16 @@
 <main class="landing">
   <section class="hero">
     <img class="wordmark" src="assets/logo-wordmark.svg?v=2" alt="GreenBox">
-    <h1>Models that are accurate<br><span>and cheap to run.</span></h1>
+    <h1>Models that are accurate and cheap to run.</h1>
     <p class="lead">GreenBox learns dynamic models of a system from measured input and output data. Besides the most accurate model, it finds <strong>Green</strong> models that need far fewer arithmetic operations at every sample, saving computation, energy and CO₂e.</p>
 
     <div class="paths">
       <a class="path run" href="dist/GreenBox.html?v=2">
-        <span class="kicker">Use it now</span>
         <h2>Run GreenBox in your browser</h2>
         <p>Nothing to install. Your data never leave your computer. Five example data sets are built in, so you can try it in a minute.</p>
         <span class="go">Open the app →</span>
       </a>
       <a class="path" href="docs.html">
-        <span class="kicker">Learn</span>
         <h2>Read the documentation</h2>
         <p>What GreenBox does, how to use it step by step, the data file format, the method behind the Green models and the Python package.</p>
         <span class="go">Open the documentation →</span>
@@ -48,11 +46,11 @@
   <p class="demo-caption">Load an example, run the identification, compare the Green models.</p>
 
   <section class="features">
-    <div class="box"><span class="num">I.</span><h3>Identify</h3>
+    <div class="box"><h3>Identify</h3>
       <p>NARX, NARMAX, ARX, ARMAX, FIR and Volterra models, with the structure and size chosen by free-run simulation on your data.</p></div>
-    <div class="box"><span class="num">II.</span><h3>Weigh the cost</h3>
+    <div class="box"><h3>Weigh the cost</h3>
       <p>Every model is measured in additions and multiplications per sample, weighted by theory or calibrated on your own processor.</p></div>
-    <div class="box"><span class="num">III.</span><h3>Choose</h3>
+    <div class="box"><h3>Choose</h3>
       <p>Six decision methods on the Pareto front of accuracy and cost each pick a model, from the cheapest to the most accurate.</p></div>
   </section>
 
