@@ -17,7 +17,7 @@ import time
 from common import PAPER, ROOT
 
 OUT = PAPER / "figures" / "gui"
-VIEW = {"width": 1360, "height": 860}
+VIEW = {"width": 1600, "height": 1000}  # wide enough for the whole Summary table
 
 
 DESKTOP = next(d for d in (ROOT / "GreenBox-release" / "desktop", ROOT / "desktop") if d.exists())
@@ -48,16 +48,27 @@ def main():
         browser = None
         for channel in ("msedge", "chrome", None):
             try:
-                browser = p.chromium.launch(channel=channel) if channel else p.chromium.launch()
+                browser = p.chromium.launch(channel=channel, args=["--lang=en-US"])  # decimal points in number fields
                 break
             except Exception:
+                if channel is None:
+                    raise
                 continue
-        page = browser.new_page(viewport=VIEW, device_scale_factor=2)
+        page = browser.new_page(viewport=VIEW, device_scale_factor=2, locale="en-US")  # decimal points
         page.expose_function("gbcall", lambda cid, cmd, args: api.call(cid, cmd, args))
         page.add_init_script("window.pywebview = {api: {call: (i, c, a) => window.gbcall(i, c, a)}};"
                              "window.addEventListener('DOMContentLoaded', () => window.dispatchEvent(new Event('pywebviewready')));")
         page.goto(page_file.as_uri())
         page.wait_for_function("typeof S !== 'undefined' && S.ready", timeout=120000)
+        # the first start calibrates this computer; wait for it, the paper example then uses uniform weights
+        page.wait_for_function("!document.querySelector('#cal-run').disabled", timeout=300000)
+        for _ in range(6):  # as the interface advises, calibrate again while repeated timings disagree
+            if not page.evaluate("S.calibration && S.calibration.spread > 0.1"):
+                break
+            page.click("[data-step=complexity]")
+            page.click("#cal-run")
+            page.wait_for_function("!document.querySelector('#cal-run').disabled", timeout=300000)
+        print("calibration spread:", page.evaluate("S.calibration && S.calibration.spread"))
 
         def shot(name):
             time.sleep(1.5)
@@ -76,13 +87,20 @@ def main():
         }""")
         shot("03_structure")
         page.click("[data-step=complexity]")
+        page.evaluate("""() => {  // uniform operation count (rho = 1), as in the paper
+            const r = document.querySelector('input[name=cost][value=uniform]');
+            r.checked = true; r.dispatchEvent(new Event('change', {bubbles: true}));
+        }""")
         shot("04_complexity")
         page.click("[data-step=identify]")  # all six decision methods are selected by default
         shot("05_identify")
         page.click("#run-btn")
         page.wait_for_function("S.results !== null", timeout=300000)
         page.click("[data-step=results]")
+        page.evaluate("window.scrollTo(0, 0)")
+        page.set_viewport_size({"width": VIEW["width"], "height": 720})  # paper figure: up to the Summary table
         shot("06_results")
+        page.set_viewport_size(VIEW)
         page.evaluate("document.querySelector('#model-stats').scrollIntoView()")
         shot("07_results_models")
         browser.close()
