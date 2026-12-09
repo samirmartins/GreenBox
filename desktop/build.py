@@ -11,11 +11,13 @@ on most distributions; appimagetool is downloaded once into tools/.cache when it
 from __future__ import annotations
 
 import argparse
+import importlib.util
 import os
 import platform
 import shutil
 import subprocess
 import sys
+import time
 import urllib.request
 from pathlib import Path
 
@@ -45,9 +47,34 @@ exec "$HERE/usr/lib/GreenBox/GreenBox" "$@"
 sys.path.insert(0, str(ROOT / "tools"))
 import build_web  # noqa: E402
 
+T0 = time.time()
+
+
+def log(msg):
+    """Progress line with the time elapsed since the build started."""
+    print(f"[{time.time() - T0:6.1f}s] {msg}", flush=True)
+
+
+def step(n, total, msg):
+    print(f"\n=== [{n}/{total}] {msg} ===", flush=True)
+
+
+def check_requirements():
+    """Stop early, with the command to fix it, when a Python package needed by the build is missing."""
+    needed = {"PyInstaller": "pyinstaller", "webview": "pywebview", "numpy": "numpy", "scipy": "scipy"}
+    missing = [pkg for mod, pkg in needed.items() if importlib.util.find_spec(mod) is None]
+    for mod, pkg in needed.items():
+        log(f"{pkg}: {'MISSING' if pkg in missing else 'ok'}")
+    if missing:
+        extra = "\n(on Linux the window needs GTK: use 'pywebview[gtk]', or the Qt backend 'pywebview[qt]')" \
+            if platform.system() == "Linux" else ""
+        sys.exit(f"\nerror: missing Python packages for {sys.executable}: {', '.join(missing)}\n"
+                 f"install them with:\n    {sys.executable} -m pip install {' '.join(missing)}{extra}")
+
 
 def fetch(url, dest):
     """Download with certifi's certificates when available, falling back to curl."""
+    log(f"downloading {url}")
     try:
         import ssl
 
@@ -62,6 +89,7 @@ def fetch(url, dest):
 def interface():
     """The browser page, switched to native mode and with its JavaScript libraries bundled."""
     BUILD.mkdir(exist_ok=True)
+    log("generating the web interface")
     html = build_web.build(BUILD / "GreenBox.html").read_text(encoding="utf-8")  # leaves dist/ untouched
     cache = ROOT / "tools" / ".cache"
     cache.mkdir(parents=True, exist_ok=True)
@@ -69,7 +97,9 @@ def interface():
         tag = f'<script src="{url}"></script>'
         assert tag in html, f"{name} tag not found"
         html = html.replace(tag, f'<script src="{name}"></script>')
-        if not (cache / name).exists():
+        if (cache / name).exists():
+            log(f"{name}: from cache")
+        else:
             fetch(url, cache / name)
         shutil.copy(cache / name, BUILD / name)
     html = html.replace('<script src="svg2pdf.umd.min.js"></script>',
@@ -87,6 +117,7 @@ def arithmetic_benchmark():
     for compiler in ("cc", "clang", "gcc"):
         if shutil.which(compiler):
             try:
+                log(f"compiling with {compiler}")
                 return compile_pure(exe, compiler)
             except RuntimeError as exc:
                 print(f"warning: {exc}")
@@ -98,17 +129,22 @@ def appimage(bundle):
     """Package the PyInstaller folder `bundle` as desktop/dist/GreenBox-<arch>.AppImage (Linux only)."""
     arch = platform.machine()
     tool = shutil.which("appimagetool")
-    if not tool:  # not installed: fetch the pinned release once and cache it
+    if tool:
+        log(f"appimagetool: {tool}")
+    else:  # not installed: fetch the pinned release once and cache it
         cache = ROOT / "tools" / ".cache"
         cache.mkdir(parents=True, exist_ok=True)
         tool = cache / f"appimagetool-{arch}.AppImage"
-        if not tool.exists():
+        if tool.exists():
+            log(f"appimagetool: from cache ({tool.name})")
+        else:
             fetch(APPIMAGETOOL.format(arch=arch), tool)
         tool.chmod(0o755)
 
     appdir = BUILD / "AppDir"
     if appdir.exists():
         shutil.rmtree(appdir)
+    log(f"assembling {appdir}")
     shutil.copytree(bundle, appdir / "usr" / "lib" / "GreenBox", symlinks=True)
     (appdir / "GreenBox.desktop").write_text(DESKTOP_ENTRY, encoding="utf-8")
     (appdir / "AppRun").write_text(APPRUN, encoding="utf-8")
@@ -117,6 +153,7 @@ def appimage(bundle):
     (appdir / ".DirIcon").symlink_to("GreenBox.png")
 
     out = DIST / f"GreenBox-{arch}.AppImage"
+    log(f"running appimagetool -> {out.name}")
     # APPIMAGE_EXTRACT_AND_RUN lets appimagetool itself run where FUSE is missing (containers, CI)
     subprocess.run([str(tool), str(appdir), str(out)], check=True,
                    env={**os.environ, "ARCH": arch, "APPIMAGE_EXTRACT_AND_RUN": "1"})
@@ -131,10 +168,17 @@ def main():
     if args.appimage and platform.system() != "Linux":
         parser.error("--appimage is only available on Linux")
 
+    system = platform.system()
+    total = 5 + args.appimage
+    log(f"GreenBox desktop build on {system} {platform.machine()}, Python {platform.python_version()}")
+    step(1, total, "Checking requirements")
+    check_requirements()
+    step(2, total, "Preparing the interface")
     interface()
     sys.path.insert(0, str(ROOT))
+    step(3, total, "Compiling the arithmetic calibration benchmark")
     arith = arithmetic_benchmark()
-    system = platform.system()
+    log(f"benchmark: {arith or 'not built (WebAssembly fallback)'}")
     icon = HERE / "assets" / {"Darwin": "GreenBox.icns", "Windows": "GreenBox.ico"}.get(system, "GreenBox.png")
     sep = ";" if system == "Windows" else ":"
     cmd = [sys.executable, "-m", "PyInstaller", "--noconfirm", "--clean", "--windowed", "--name", "GreenBox",
@@ -146,13 +190,19 @@ def main():
         cmd += ["--add-binary", f"{arith}{sep}."]
     if system == "Darwin":
         cmd += ["--osx-bundle-identifier", "ie.mu.greenbox"]
+    step(4, total, "Running PyInstaller (this takes a few minutes; its own log follows)")
     subprocess.run(cmd + [str(HERE / "greenbox_desktop.py")], check=True)
     target = DIST / ("GreenBox.app" if system == "Darwin" else "GreenBox")
+    step(5, total, "Creating the zip archive")
     archive = shutil.make_archive(str(DIST / f"GreenBox-{ {'Darwin': 'macOS'}.get(system, system) }"), "zip",
                                   DIST, target.name)
-    print(f"\nbuilt {target}\narchive {archive}")
+    log(f"archive: {archive}")
+    result = f"\nbuilt {target}\narchive {archive}"
     if args.appimage:
-        print(f"appimage {appimage(target)}")
+        step(6, total, "Building the AppImage")
+        result += f"\nappimage {appimage(target)}"
+    print(result)
+    log("done")
 
 
 if __name__ == "__main__":
