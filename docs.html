@@ -5,22 +5,35 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>GreenBox documentation</title>
 <meta name="description" content="GreenBox documentation: what it does, how to use it, the data file format, the Green method, complexity and calibration, and the Python package.">
+<meta name="theme-color" content="#0d2015">
 <link rel="icon" href="assets/logo.svg?v=2" type="image/svg+xml">
-<link rel="stylesheet" href="assets/site.css?v=4">
+<link rel="stylesheet" href="assets/site.css?v=5">
 </head>
 <body>
+<a class="skip" href="#main">Skip to content</a>
 <header class="topnav">
-  <a class="brand" href="./"><img src="assets/logo.svg?v=2" alt="">GreenBox</a>
-  <nav>
-    <a href="docs.html" class="current">Documentation</a>
-    <a href="dist/GreenBox.html?v=2">Run in the browser</a>
-    <a href="https://github.com/thalitanazare/GreenBox/releases/latest">Download</a>
-    <a href="https://github.com/thalitanazare/GreenBox">GitHub</a>
-  </nav>
+  <div class="inner">
+    <a class="brand" href="./"><img src="assets/logo.svg?v=2" alt="">GreenBox</a>
+    <nav>
+      <a href="docs.html" class="current" aria-current="page">Documentation</a>
+      <a href="https://github.com/thalitanazare/GreenBox/releases/latest">Download</a>
+      <a href="https://github.com/thalitanazare/GreenBox">GitHub</a>
+      <a class="cta" href="dist/GreenBox.html?v=2">Run in the browser</a>
+    </nav>
+  </div>
 </header>
+
+<div class="doc-head">
+  <div class="inner">
+    <h1>GreenBox documentation</h1>
+    <p class="intro">Everything about using GreenBox, from your first run to the method behind it.</p>
+  </div>
+</div>
 
 <div class="docs">
 <aside class="toc">
+ <details open>
+  <summary>Contents</summary>
   <p>Start</p>
   <ol>
     <li><a href="#what">What GreenBox does</a></li>
@@ -52,12 +65,10 @@
     <li><a href="#paper">Paper results</a></li>
     <li><a href="#references">Citation and references</a></li>
   </ol>
+ </details>
 </aside>
 
-<main class="doc-body">
-  <h1>GreenBox documentation</h1>
-  <p class="intro">Everything about using GreenBox, from your first run to the method behind it.</p>
-
+<main id="main" class="doc-body">
   <section class="box" id="what">
     <h2>What GreenBox does</h2>
     <p>GreenBox identifies polynomial models (NARMAX, NARX, ARX, ARMAX, FIR and truncated Volterra) from input/output data and selects them by a <strong>Green</strong> criterion that trades prediction error against arithmetic complexity, the cost of evaluating the model at every sample.</p>
@@ -218,14 +229,22 @@ python tools/build_web.py     # rebuild dist/GreenBox.html after changing web/ o
 </main>
 </div>
 
-<footer>GreenBox is open source under the MIT licence · <a href="./">Home</a> · <a href="https://github.com/thalitanazare/GreenBox">GitHub</a></footer>
+<footer>
+  <div class="inner"><img src="assets/logo.svg?v=2" alt=""><span>GreenBox is open source under the MIT licence · <a href="./">Home</a> · <a href="https://github.com/thalitanazare/GreenBox">GitHub</a></span></div>
+</footer>
 <script>
+// on small screens the table of contents starts folded, and folds again after a link is chosen
+const toc = document.querySelector('.toc details');
+const narrow = matchMedia('(max-width: 960px)');
+const fold = () => { toc.open = !narrow.matches; };  // always open on wide screens (no toggle there)
+fold(); narrow.addEventListener('change', fold);
+toc.addEventListener('click', (e) => { if (e.target.closest('a') && narrow.matches) toc.open = false; });
 // highlight the section being read in the table of contents
 const links = [...document.querySelectorAll('.toc a')];
 const targets = links.map((a) => document.querySelector(a.getAttribute('href')));
 const mark = () => {
   let cur = 0;
-  targets.forEach((t, i) => { if (t && t.getBoundingClientRect().top < 120) cur = i; });
+  targets.forEach((t, i) => { if (t && t.getBoundingClientRect().top < 160) cur = i; });
   links.forEach((a, i) => a.classList.toggle('active', i === cur));
 };
 addEventListener('scroll', mark, { passive: true }); mark();
