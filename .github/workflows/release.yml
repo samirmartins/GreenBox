@@ -1,6 +1,6 @@
 name: release
 
-# Builds the Windows installer and publishes it on the GitHub Releases page.
+# Builds the Windows installer and the Linux AppImage and publishes them on the GitHub Releases page.
 # Publish a version:  git tag v0.2.0 && git push origin v0.2.0
 # (Run workflow by hand from the Actions tab to only build and download the artifact.)
 
@@ -46,3 +46,37 @@ jobs:
           files: |
             desktop/dist/GreenBox-Setup.exe
             desktop/dist/GreenBox-Windows.zip
+
+  linux:
+    # Built on the oldest runner image: an AppImage needs at least the glibc of the system that built it.
+    runs-on: ubuntu-22.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: System libraries (Qt WebEngine and a virtual display for the self-test)
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y xvfb libnss3 libasound2 libegl1 libgl1 libdbus-1-3 libfontconfig1 \
+            libxkbcommon-x11-0 libxcb-cursor0 libxcb-icccm4 libxcb-image0 libxcb-keysyms1 \
+            libxcb-render-util0 libxcb-shape0 libxcb-xinerama0 libxcb-xkb1 \
+            libxcomposite1 libxdamage1 libxrandr2 libxtst6
+      - run: pip install numpy scipy "pywebview[qt]" pyinstaller certifi
+      - name: Build the AppImage (gcc compiles the calibration benchmark)
+        run: python desktop/build.py
+      - name: Self-test
+        run: |
+          # no sandbox and no GPU on the CI runner; the AppImage is run without FUSE
+          export APPIMAGE_EXTRACT_AND_RUN=1 QTWEBENGINE_CHROMIUM_FLAGS="--no-sandbox --disable-gpu"
+          GREENBOX_SELFTEST="$PWD/selftest.json" xvfb-run -a desktop/dist/GreenBox-x86_64.AppImage
+          python -c "import json,sys; r=json.load(open('selftest.json',encoding='utf-8')); print(r.get('calibration_engine')); sys.exit(0 if r.get('ready') else 1)"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: GreenBox-Linux
+          path: desktop/dist/GreenBox-x86_64.AppImage
+      - name: Publish on the Releases page
+        if: github.ref_type == 'tag'
+        uses: softprops/action-gh-release@v2
+        with:
+          files: desktop/dist/GreenBox-x86_64.AppImage
