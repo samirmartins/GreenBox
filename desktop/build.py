@@ -1,13 +1,17 @@
 """Build the GreenBox desktop application with PyInstaller.
 
-    python desktop/build.py
+    python desktop/build.py [--appimage]
 
 macOS -> desktop/dist/GreenBox.app (+ GreenBox-macOS.zip)
 Windows / Linux -> desktop/dist/GreenBox/ (+ zip); run this script on each system.
+Linux with --appimage -> also desktop/dist/GreenBox-<arch>.AppImage (a single file that runs
+on most distributions; appimagetool is downloaded once into tools/.cache when it is not installed).
 """
 
 from __future__ import annotations
 
+import argparse
+import os
 import platform
 import shutil
 import subprocess
@@ -23,6 +27,20 @@ LIBS = {  # bundled so the application works offline
     "jspdf.umd.min.js": "https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js",
     "svg2pdf.umd.min.js": "https://cdn.jsdelivr.net/npm/svg2pdf.js@2.2.3/dist/svg2pdf.umd.min.js",
 }
+APPIMAGETOOL = "https://github.com/AppImage/appimagetool/releases/download/1.9.0/appimagetool-{arch}.AppImage"
+DESKTOP_ENTRY = """[Desktop Entry]
+Type=Application
+Name=GreenBox
+Comment=Polynomial model identification with a Green (accuracy vs. complexity) criterion
+Exec=GreenBox
+Icon=GreenBox
+Categories=Science;Education;
+Terminal=false
+"""
+APPRUN = """#!/bin/sh
+HERE="$(dirname "$(readlink -f "$0")")"
+exec "$HERE/usr/lib/GreenBox/GreenBox" "$@"
+"""
 
 sys.path.insert(0, str(ROOT / "tools"))
 import build_web  # noqa: E402
@@ -76,7 +94,43 @@ def arithmetic_benchmark():
     return None
 
 
+def appimage(bundle):
+    """Package the PyInstaller folder `bundle` as desktop/dist/GreenBox-<arch>.AppImage (Linux only)."""
+    arch = platform.machine()
+    tool = shutil.which("appimagetool")
+    if not tool:  # not installed: fetch the pinned release once and cache it
+        cache = ROOT / "tools" / ".cache"
+        cache.mkdir(parents=True, exist_ok=True)
+        tool = cache / f"appimagetool-{arch}.AppImage"
+        if not tool.exists():
+            fetch(APPIMAGETOOL.format(arch=arch), tool)
+        tool.chmod(0o755)
+
+    appdir = BUILD / "AppDir"
+    if appdir.exists():
+        shutil.rmtree(appdir)
+    shutil.copytree(bundle, appdir / "usr" / "lib" / "GreenBox", symlinks=True)
+    (appdir / "GreenBox.desktop").write_text(DESKTOP_ENTRY, encoding="utf-8")
+    (appdir / "AppRun").write_text(APPRUN, encoding="utf-8")
+    (appdir / "AppRun").chmod(0o755)
+    shutil.copy(HERE / "assets" / "GreenBox.png", appdir / "GreenBox.png")
+    (appdir / ".DirIcon").symlink_to("GreenBox.png")
+
+    out = DIST / f"GreenBox-{arch}.AppImage"
+    # APPIMAGE_EXTRACT_AND_RUN lets appimagetool itself run where FUSE is missing (containers, CI)
+    subprocess.run([str(tool), str(appdir), str(out)], check=True,
+                   env={**os.environ, "ARCH": arch, "APPIMAGE_EXTRACT_AND_RUN": "1"})
+    return out
+
+
 def main():
+    parser = argparse.ArgumentParser(description="Build the GreenBox desktop application with PyInstaller.")
+    parser.add_argument("--appimage", action="store_true",
+                        help="also build a portable AppImage (Linux only)")
+    args = parser.parse_args()
+    if args.appimage and platform.system() != "Linux":
+        parser.error("--appimage is only available on Linux")
+
     interface()
     sys.path.insert(0, str(ROOT))
     arith = arithmetic_benchmark()
@@ -97,6 +151,8 @@ def main():
     archive = shutil.make_archive(str(DIST / f"GreenBox-{ {'Darwin': 'macOS'}.get(system, system) }"), "zip",
                                   DIST, target.name)
     print(f"\nbuilt {target}\narchive {archive}")
+    if args.appimage:
+        print(f"appimage {appimage(target)}")
 
 
 if __name__ == "__main__":

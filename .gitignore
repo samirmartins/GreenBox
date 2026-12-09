@@ -12,3 +12,5 @@ tools/.cache/
 tools/tune_examples.json
 desktop/build/
 desktop/dist/
+*.AppImage
+AppDir/
