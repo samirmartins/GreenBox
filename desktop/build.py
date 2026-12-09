@@ -1,11 +1,12 @@
 """Build the GreenBox desktop application with PyInstaller.
 
-    python desktop/build.py [--appimage]
+    python desktop/build.py
 
-macOS -> desktop/dist/GreenBox.app (+ GreenBox-macOS.zip)
-Windows / Linux -> desktop/dist/GreenBox/ (+ zip); run this script on each system.
-Linux with --appimage -> also desktop/dist/GreenBox-<arch>.AppImage (a single file that runs
-on most distributions; appimagetool is downloaded once into tools/.cache when it is not installed).
+macOS   -> desktop/dist/GreenBox.app (+ GreenBox-macOS.zip)
+Windows -> desktop/dist/GreenBox/ (+ GreenBox-Windows.zip)
+Linux   -> desktop/dist/GreenBox-<arch>.AppImage only: a single file that runs on most distributions
+           (appimagetool is downloaded once into tools/.cache when it is not installed).
+Run this script on each system.
 """
 
 from __future__ import annotations
@@ -169,6 +170,7 @@ def appimage(bundle):
     shutil.copy(HERE / "assets" / "GreenBox.png", appdir / "GreenBox.png")
     (appdir / ".DirIcon").symlink_to("GreenBox.png")
 
+    DIST.mkdir(exist_ok=True)
     out = DIST / f"GreenBox-{arch}.AppImage"
     log(f"running appimagetool -> {out.name}")
     # APPIMAGE_EXTRACT_AND_RUN lets appimagetool itself run where FUSE is missing (containers, CI)
@@ -180,13 +182,14 @@ def appimage(bundle):
 def main():
     parser = argparse.ArgumentParser(description="Build the GreenBox desktop application with PyInstaller.")
     parser.add_argument("--appimage", action="store_true",
-                        help="also build a portable AppImage (Linux only)")
+                        help="build the AppImage (Linux only; this is already what Linux builds, kept as an alias)")
     args = parser.parse_args()
-    if args.appimage and platform.system() != "Linux":
+    system = platform.system()
+    if args.appimage and system != "Linux":
         parser.error("--appimage is only available on Linux")
 
-    system = platform.system()
-    total = 5 + args.appimage
+    linux = system == "Linux"
+    total = 5
     log(f"GreenBox desktop build on {system} {platform.machine()}, Python {platform.python_version()}")
     step(1, total, "Checking requirements")
     check_requirements()
@@ -198,8 +201,12 @@ def main():
     log(f"benchmark: {arith or 'not built (WebAssembly fallback)'}")
     icon = HERE / "assets" / {"Darwin": "GreenBox.icns", "Windows": "GreenBox.ico"}.get(system, "GreenBox.png")
     sep = ";" if system == "Windows" else ":"
+    # On Linux the PyInstaller folder is only an intermediate step: dist/ keeps just the AppImage
+    out_dir = BUILD / "bundle" if linux else DIST
+    if linux and out_dir.exists():
+        shutil.rmtree(out_dir)
     cmd = [sys.executable, "-m", "PyInstaller", "--noconfirm", "--clean", "--windowed", "--name", "GreenBox",
-           "--icon", str(icon), "--distpath", str(DIST), "--workpath", str(BUILD / "pyinstaller"),
+           "--icon", str(icon), "--distpath", str(out_dir), "--workpath", str(BUILD / "pyinstaller"),
            "--specpath", str(BUILD), "--paths", str(ROOT),
            *[arg for f in ["GreenBox.html", *LIBS] for arg in ("--add-data", f"{BUILD / f}{sep}.")],
            "--hidden-import", "scipy.io", "--collect-submodules", "greenbox", *qt_excludes()]
@@ -209,16 +216,16 @@ def main():
         cmd += ["--osx-bundle-identifier", "ie.mu.greenbox"]
     step(4, total, "Running PyInstaller (this takes a few minutes; its own log follows)")
     subprocess.run(cmd + [str(HERE / "greenbox_desktop.py")], check=True)
-    target = DIST / ("GreenBox.app" if system == "Darwin" else "GreenBox")
-    step(5, total, "Creating the zip archive")
-    archive = shutil.make_archive(str(DIST / f"GreenBox-{ {'Darwin': 'macOS'}.get(system, system) }"), "zip",
-                                  DIST, target.name)
-    log(f"archive: {archive}")
-    result = f"\nbuilt {target}\narchive {archive}"
-    if args.appimage:
-        step(6, total, "Building the AppImage")
-        result += f"\nappimage {appimage(target)}"
-    print(result)
+    target = out_dir / ("GreenBox.app" if system == "Darwin" else "GreenBox")
+    if linux:
+        step(5, total, "Building the AppImage")
+        print(f"\nappimage {appimage(target)}")
+    else:
+        step(5, total, "Creating the zip archive")
+        archive = shutil.make_archive(str(DIST / f"GreenBox-{ {'Darwin': 'macOS'}.get(system, system) }"), "zip",
+                                      DIST, target.name)
+        log(f"archive: {archive}")
+        print(f"\nbuilt {target}\narchive {archive}")
     log("done")
 
 
