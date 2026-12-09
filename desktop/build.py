@@ -72,6 +72,23 @@ def check_requirements():
                  f"install them with:\n    {sys.executable} -m pip install {' '.join(missing)}{extra}")
 
 
+def qt_excludes():
+    """PyInstaller refuses to freeze more than one Qt binding (common in conda environments with
+    PyQt5, PyQt6 and PySide6 side by side). Keep the one qtpy, used by pywebview, would load and
+    return `--exclude-module` options for the others."""
+    present = [b for b in ("PyQt5", "PyQt6", "PySide2", "PySide6") if importlib.util.find_spec(b)]
+    if len(present) < 2:
+        return []
+    try:
+        import qtpy
+        keep = qtpy.API_NAME if qtpy.API_NAME in present else present[0]
+    except Exception:
+        keep = present[0]
+    drop = [b for b in present if b != keep]
+    log(f"several Qt bindings installed ({', '.join(present)}): keeping {keep}, excluding {', '.join(drop)}")
+    return [arg for b in drop for arg in ("--exclude-module", b)]
+
+
 def fetch(url, dest):
     """Download with certifi's certificates when available, falling back to curl."""
     log(f"downloading {url}")
@@ -185,7 +202,7 @@ def main():
            "--icon", str(icon), "--distpath", str(DIST), "--workpath", str(BUILD / "pyinstaller"),
            "--specpath", str(BUILD), "--paths", str(ROOT),
            *[arg for f in ["GreenBox.html", *LIBS] for arg in ("--add-data", f"{BUILD / f}{sep}.")],
-           "--hidden-import", "scipy.io", "--collect-submodules", "greenbox"]
+           "--hidden-import", "scipy.io", "--collect-submodules", "greenbox", *qt_excludes()]
     if arith:
         cmd += ["--add-binary", f"{arith}{sep}."]
     if system == "Darwin":
