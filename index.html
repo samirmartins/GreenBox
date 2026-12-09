@@ -13,10 +13,10 @@
 <a class="skip" href="#main">Skip to content</a>
 <header class="topnav">
   <div class="inner">
-    <a class="brand" href="./"><img src="assets/logo.svg?v=2" alt="">GreenBox</a>
+    <a class="brand" href="index.html"><img src="assets/logo.svg?v=2" alt="">GreenBox</a>
     <nav>
       <a href="docs.html">Documentation</a>
-      <a href="https://github.com/thalitanazare/GreenBox/releases/latest">Download</a>
+      <a href="download/index.html">Download</a>
       <a href="https://github.com/thalitanazare/GreenBox">GitHub</a>
       <a class="cta" href="dist/GreenBox.html?v=2">Run in the browser</a>
     </nav>
@@ -32,12 +32,23 @@
       <g fill="#6f9fd0"><circle cx="10" cy="50" r="1.4"/><circle cx="25.5" cy="38" r="1.4"/><circle cx="38.5" cy="26" r="1.4"/><circle cx="54" cy="14" r="1.4"/></g>
     </svg>
 
-    <div class="inner">
+    <div class="inner top">
       <div class="intro">
         <img class="wordmark" src="assets/logo-wordmark.svg?v=2" alt="GreenBox">
         <h1>Models that are <span class="hl">accurate</span> and <span class="hl">cheap to run</span>.</h1>
         <p class="lead">GreenBox learns dynamic models of a system from measured input and output data. Besides the most accurate model, it finds <strong>Green</strong> models that need far fewer arithmetic operations at every sample, saving computation, energy and CO₂e.</p>
+      </div>
 
+      <figure class="showcase">
+        <div class="window">
+          <div class="bar" aria-hidden="true"><i></i><i></i><i></i><span>GreenBox</span></div>
+          <img src="assets/demo.gif?v=2" width="960" height="540" alt="GreenBox in action: load the DC motor example, run the identification and inspect the Green models on the Pareto front">
+        </div>
+        <figcaption class="demo-caption">Load an example, run the identification, compare the Green models.</figcaption>
+      </figure>
+    </div>
+
+    <div class="inner below">
         <div class="paths">
           <a class="path run" href="dist/GreenBox.html?v=2">
             <h2>Run GreenBox in your browser</h2>
@@ -50,16 +61,7 @@
             <span class="go">Open the documentation <span class="arrow">→</span></span>
           </a>
         </div>
-        <p class="secondary">Prefer a desktop program? <a href="https://github.com/thalitanazare/GreenBox/releases/latest">Download for Windows</a> · Source code on <a href="https://github.com/thalitanazare/GreenBox">GitHub</a></p>
-      </div>
-
-      <figure class="showcase">
-        <div class="window">
-          <div class="bar" aria-hidden="true"><i></i><i></i><i></i><span>GreenBox</span></div>
-          <img src="assets/demo.gif?v=2" width="960" height="540" alt="GreenBox in action: load the DC motor example, run the identification and inspect the Green models on the Pareto front">
-        </div>
-        <figcaption class="demo-caption">Load an example, run the identification, compare the Green models.</figcaption>
-      </figure>
+        <p class="secondary">Prefer a desktop program? <a href="download/index.html">Download for Windows</a> · Source code on <a href="https://github.com/thalitanazare/GreenBox">GitHub</a></p>
     </div>
   </section>
 
