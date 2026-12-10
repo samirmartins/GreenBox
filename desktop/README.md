@@ -14,14 +14,6 @@ Nothing else has to be installed: Python, NumPy, SciPy and the native calibratio
 
 Without installing, `GreenBox-Windows.zip` (same page) can be unzipped anywhere and `GreenBox\GreenBox.exe` run directly.
 
-## Installing on macOS
-
-1. Unzip `GreenBox-macOS.zip`. You get `GreenBox.app`.
-2. Move `GreenBox.app` to the *Applications* folder (optional).
-3. **First launch:** the application is not signed with an Apple Developer certificate, so macOS reports that it comes from an unidentified developer. Right-click (or Control-click) `GreenBox.app`, choose **Open**, then confirm with **Open**. From then on it opens with a normal double-click.
-
-The first launch takes about 10–15 seconds while the bundled Python starts; later launches are faster.
-
 ## Installing on Linux
 
 GreenBox for Linux is a single [AppImage](https://appimage.org) file, `GreenBox-x86_64.AppImage`. There is nothing to install:
@@ -73,7 +65,6 @@ python desktop/build.py
 
 | System | Result | Notes |
 |---|---|---|
-| macOS | `desktop/dist/GreenBox.app` and `GreenBox-macOS.zip` | tested on macOS (Apple M2) |
 | Windows | `desktop/dist/GreenBox/GreenBox.exe` and `GreenBox-Windows.zip`; `iscc desktop\installer.iss` then makes `GreenBox-Setup.exe` | tested on Windows 11; a C compiler (e.g. MinGW-w64 gcc: `winget install BrechtSanders.WinLibs.POSIX.UCRT`) is needed **only to build**, the benchmark is linked statically |
 | Linux | `desktop/dist/GreenBox-x86_64.AppImage` (a single file; no zip, and the PyInstaller folder is only kept in `desktop/build/bundle/`) | needs a GUI backend for pywebview: GTK and WebKit2GTK (`pip install pywebview[gtk]`) or the Qt backend (`pip install pywebview[qt]`); `appimagetool` is taken from the `PATH` or downloaded once into `tools/.cache/`; not yet tested |
 
@@ -81,10 +72,10 @@ To run from the source code without building: `python desktop/build.py` once (it
 
 ## Automatic check
 
-`GREENBOX_SELFTEST=report.json` makes the application run two examples (identification with the default settings) and a calibration, write a report and close. For example, on macOS:
+`GREENBOX_SELFTEST=report.json` makes the application run two examples (identification with the default settings) and a calibration, write a report and close. For example, on Windows:
 
 ```bash
-GREENBOX_SELFTEST=report.json desktop/dist/GreenBox.app/Contents/MacOS/GreenBox
+GREENBOX_SELFTEST=report.json desktop/dist/GreenBox/GreenBox.exe
 ```
 
 and on Linux:
@@ -100,4 +91,4 @@ GREENBOX_SELFTEST=report.json desktop/dist/GreenBox-x86_64.AppImage
 | `greenbox_desktop.py` | the application: window, menus, dialogs and the bridge between the interface and Python |
 | `build.py` | prepares the interface for desktop use (Plotly bundled, native mode), runs PyInstaller, and on Linux packages the result as an AppImage |
 | `installer.iss` | Inno Setup script for the Windows installer `GreenBox-Setup.exe` |
-| `assets/` | application icons (`.icns` for macOS, `.ico` for Windows, `.png` for Linux) and their source |
+| `assets/` | application icons (`.ico` for Windows, `.png` for Linux) and their source |

@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Download GreenBox</title>
-<meta name="description" content="Download the GreenBox desktop application for Windows, macOS or Linux, or run it in the browser with nothing to install.">
+<meta name="description" content="Download the GreenBox desktop application for Windows or Linux, or run it in the browser with nothing to install.">
 <meta name="theme-color" content="#0d2015">
 <link rel="icon" href="../assets/logo.svg?v=2" type="image/svg+xml">
-<link rel="stylesheet" href="../assets/site.css?v=5">
+<link rel="stylesheet" href="../assets/site.css?v=6">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -67,20 +67,6 @@
         </ol>
       </article>
 
-      <article class="os-card" id="os-macos">
-        <h3>macOS</h3>
-        <p class="os-req">Apple silicon (M1 and later)</p>
-        <div class="files">
-          <a class="file" data-asset="GreenBox-macOS.zip" href="https://github.com/thalitanazare/GreenBox/releases/latest/download/GreenBox-macOS.zip">
-            <span><strong>Application</strong><small>GreenBox-macOS.zip</small></span><span class="size"></span></a>
-        </div>
-        <ol class="howto">
-          <li>Unzip <code>GreenBox-macOS.zip</code> and move <code>GreenBox.app</code> to <em>Applications</em>.</li>
-          <li>The application is not signed, so on the first launch right-click (or Control-click) it, choose <strong>Open</strong>, then confirm with <strong>Open</strong>.</li>
-          <li>The first launch takes 10–15 seconds while the bundled Python starts.</li>
-        </ol>
-      </article>
-
       <article class="os-card" id="os-linux">
         <h3>Linux</h3>
         <p class="os-req">64-bit (x86_64), most distributions</p>
@@ -100,7 +86,7 @@
     <div class="alt-grid">
       <a class="alt" href="../dist/GreenBox.html?v=2">
         <h3>No install: run it in the browser</h3>
-        <p>The same app runs entirely in the web browser. Your data never leave your computer. Works on Windows, macOS and Linux in any recent browser.</p>
+        <p>The same app runs entirely in the web browser. Your data never leave your computer. Works in any recent desktop browser.</p>
         <span class="alt-go">Open the app →</span>
       </a>
       <a class="alt" href="https://github.com/thalitanazare/GreenBox/blob/main/desktop/README.md">
@@ -129,13 +115,11 @@
     windows: { name: 'Windows', files: [
       { asset: 'GreenBox-Setup.exe', label: 'Download for Windows', kind: 'Installer (.exe)' },
       { asset: 'GreenBox-Windows.zip', label: 'Portable version (.zip)', kind: 'Portable (.zip)' }] },
-    macos: { name: 'macOS', files: [
-      { asset: 'GreenBox-macOS.zip', label: 'Download for macOS', kind: 'Application (.zip), Apple silicon' }] },
     linux: { name: 'Linux', files: [
       { asset: 'GreenBox-x86_64.AppImage', label: 'Download for Linux', kind: 'AppImage, x86_64' }] },
   };
 
-  // Which system is this? ?os=windows|macos|linux|mobile overrides the guess (useful for links and tests).
+  // Which system is this? ?os=windows|linux|mobile overrides the guess (useful for links and tests).
   function detect() {
     const forced = new URLSearchParams(location.search).get('os');
     if (forced) return forced;
@@ -144,7 +128,7 @@
     if ((navigator.userAgentData && navigator.userAgentData.mobile) || /Android|iPhone|iPad|iPod/i.test(ua)) return 'mobile';
     if (/Mac/i.test(platform) && navigator.maxTouchPoints > 1) return 'mobile';  // iPad reporting itself as a Mac
     if (/Win/i.test(platform) || /Windows/i.test(ua)) return 'windows';
-    if (/Mac/i.test(platform) || /Mac OS X/i.test(ua)) return 'macos';
+    if (/Mac/i.test(platform) || /Mac OS X/i.test(ua)) return 'other';  // no desktop build for this system yet
     if (/CrOS/i.test(ua)) return 'other';
     if (/Linux|X11/i.test(platform + ' ' + ua)) return 'linux';
     return 'other';
@@ -174,8 +158,8 @@
       $('pick-label').textContent = os === 'mobile' ? 'You are on a phone or tablet' : 'Choose your system';
       $('pick-title').textContent = os === 'mobile' ? 'GreenBox is a desktop program' : 'Download GreenBox';
       $('pick-meta').textContent = os === 'mobile'
-        ? 'The desktop application is for Windows, macOS and Linux. Open this page on a computer to download it.'
-        : 'Pick Windows, macOS or Linux below, or run GreenBox in the browser.';
+        ? 'The desktop application is for Windows and Linux. Open this page on a computer to download it.'
+        : 'Pick Windows or Linux below, or run GreenBox in the browser.';
       const web = document.createElement('a');
       web.className = 'btn-dl primary';
       web.href = '../dist/GreenBox.html?v=2';

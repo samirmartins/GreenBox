@@ -1,7 +1,7 @@
 name: release
 
 # Builds the Windows installer and the Linux AppImage and publishes them on the GitHub Releases page.
-# Publish a version:  git tag v0.2.0 && git push origin v0.2.0
+# Publish a version:  git tag v0.3.0 && git push origin v0.3.0
 # (Run workflow by hand from the Actions tab to only build and download the artifact.)
 
 on:

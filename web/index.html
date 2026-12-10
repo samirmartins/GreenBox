@@ -290,7 +290,7 @@
       <b>latency</b> of one addition t<sub>+</sub> and of one multiplication t<sub>×</sub>; loop, loads and stores run in parallel with the chain and do not add to it.
       Eight independent chains give the <b>throughput</b> (cost when many operations run in parallel). Then ρ = t<sub>×</sub>/t<sub>+</sub>, and
       C = a·t<sub>+</sub> + b·t<sub>×</sub> is the arithmetic time of one model evaluation in nanoseconds. The result describes the processor, not the browser:
-      Edge and Safari give the same values on the same machine (on an Apple M2, t<sub>+</sub> ≈ 0.86 ns and t<sub>×</sub> ≈ 1.15 ns, ρ ≈ 1.33).
+      different browsers give the same values on the same machine.
       In the browser the program is WebAssembly, translated by the browser into native instructions; the desktop application runs the same
       chains as native machine code compiled in C and shipped with it, so it needs no internet connection and no compiler.</p>
     <p>The <b>model evaluation</b> engines time whole polynomials with known (a, b) in Python or JavaScript and fit</p>

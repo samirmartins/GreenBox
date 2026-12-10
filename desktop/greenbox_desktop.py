@@ -256,7 +256,7 @@ def main():
     api = Api()
     window = webview.create_window(
         f"{APP_NAME} {__version__}", url=str(RESOURCES / "GreenBox.html"), js_api=api,
-        width=1360, height=900, min_size=(900, 600), background_color="#EEF3EC", text_select=True)
+        width=1360, height=900, min_size=(900, 600), background_color="#12291B", text_select=True)
     api._window = window
     test_out = os.environ.get("GREENBOX_SELFTEST")
     shots_out = os.environ.get("GREENBOX_SCREENSHOTS")

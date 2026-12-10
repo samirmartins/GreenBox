@@ -2,7 +2,6 @@
 
     python desktop/build.py
 
-macOS   -> desktop/dist/GreenBox.app (+ GreenBox-macOS.zip)
 Windows -> desktop/dist/GreenBox/ (+ GreenBox-Windows.zip)
 Linux   -> desktop/dist/GreenBox-<arch>.AppImage only: a single file that runs on most distributions
            (appimagetool is downloaded once into tools/.cache when it is not installed).
