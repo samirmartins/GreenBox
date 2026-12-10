@@ -19,6 +19,10 @@ if sys.platform.startswith("linux"):
     # Light GTK theme for the native menu bar and dialogs, whatever the desktop theme is
     # (a dark system theme made the menu text unreadable); the page sets its own colours.
     os.environ.setdefault("GTK_THEME", "Adwaita")
+    # Qt backend: GPU compositing of the bundled Chromium can leave the page black on recent
+    # GPUs/drivers (GL_INVALID_OPERATION in the compositor). The interface is plain HTML/SVG,
+    # so software compositing costs nothing visible. Set QTWEBENGINE_CHROMIUM_FLAGS to override.
+    os.environ.setdefault("QTWEBENGINE_CHROMIUM_FLAGS", "--disable-gpu-compositing")
 
 import webview
 from webview.menu import Menu, MenuAction, MenuSeparator
