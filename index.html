@@ -5,61 +5,108 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>GreenBox</title>
 <meta name="description" content="GreenBox finds system models that are accurate and cheap to run: polynomial system identification (NARMAX, NARX, ARX, ARMAX, FIR, Volterra) that trades prediction error against arithmetic operations.">
+<meta name="theme-color" content="#0d2015">
 <link rel="icon" href="assets/logo.svg?v=2" type="image/svg+xml">
-<link rel="stylesheet" href="assets/site.css?v=4">
+<link rel="stylesheet" href="assets/site.css?v=5">
 </head>
 <body>
+<a class="skip" href="#main">Skip to content</a>
 <header class="topnav">
-  <a class="brand" href="./"><img src="assets/logo.svg?v=2" alt="">GreenBox</a>
-  <nav>
-    <a href="docs.html">Documentation</a>
-    <a href="dist/GreenBox.html?v=2">Run in the browser</a>
-    <a href="https://github.com/thalitanazare/GreenBox/releases/latest">Download</a>
-    <a href="https://github.com/thalitanazare/GreenBox">GitHub</a>
-  </nav>
+  <div class="inner">
+    <a class="brand" href="index.html"><img src="assets/logo.svg?v=2" alt="">GreenBox</a>
+    <nav aria-label="Main">
+      <a href="docs.html"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5z"/><path d="M4 20.5A2.5 2.5 0 0 0 6.5 23H20v-5"/><path d="M8 7.5h8M8 11h6"/></svg><span>Documentation</span></a>
+      <a href="download/index.html"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5"/><path d="M4 17v2.5A1.5 1.5 0 0 0 5.5 21h13a1.5 1.5 0 0 0 1.5-1.5V17"/></svg><span>Download</span></a>
+      <a class="gh" href="https://github.com/thalitanazare/GreenBox" title="GreenBox on GitHub"><svg class="ic" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg><span>GitHub</span></a>
+      <a class="cta" href="dist/GreenBox.html?v=2"><svg class="ic" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.14v13.72a1 1 0 0 0 1.52.85l11.05-6.86a1 1 0 0 0 0-1.7L9.52 4.29A1 1 0 0 0 8 5.14z"/></svg><span>Run in the browser</span></a>
+    </nav>
+  </div>
 </header>
 
-<main class="landing">
+<main id="main" class="landing">
   <section class="hero">
-    <img class="wordmark" src="assets/logo-wordmark.svg?v=2" alt="GreenBox">
-    <h1>Models that are accurate and cheap to run.</h1>
-    <p class="lead">GreenBox learns dynamic models of a system from measured input and output data. Besides the most accurate model, it finds <strong>Green</strong> models that need far fewer arithmetic operations at every sample, saving computation, energy and CO₂e.</p>
+    <!-- the logo's phase portrait, drawn large behind the hero -->
+    <svg class="loop" viewBox="0 0 64 64" aria-hidden="true" focusable="false">
+      <path d="M32 7V57M7 32H57" stroke="#bdc4a7" stroke-width=".5" fill="none"/>
+      <path class="curve" pathLength="1" d="M10 50C24 50 30 14 54 14C40 14 34 50 10 50Z" fill="none" stroke="#7fd3a6" stroke-width="1.1" stroke-linejoin="round"/>
+      <g fill="#6f9fd0"><circle cx="10" cy="50" r="1.4"/><circle cx="25.5" cy="38" r="1.4"/><circle cx="38.5" cy="26" r="1.4"/><circle cx="54" cy="14" r="1.4"/></g>
+    </svg>
 
-    <div class="paths">
-      <a class="path run" href="dist/GreenBox.html?v=2">
-        <h2>Run GreenBox in your browser</h2>
-        <p>Nothing to install. Your data never leave your computer. Five example data sets are built in, so you can try it in a minute.</p>
-        <span class="go">Open the app →</span>
-      </a>
-      <a class="path" href="docs.html">
-        <h2>Read the documentation</h2>
-        <p>What GreenBox does, how to use it step by step, the data file format, the method behind the Green models and the Python package.</p>
-        <span class="go">Open the documentation →</span>
-      </a>
+    <div class="inner top">
+      <div class="intro">
+        <img class="wordmark" src="assets/logo-wordmark.svg?v=2" alt="GreenBox">
+        <h1>Models that are <span class="hl">accurate</span> and <span class="hl">cheap to run</span>.</h1>
+        <p class="lead">GreenBox learns dynamic models of a system from measured input and output data. Besides the most accurate model, it finds <strong>Green</strong> models that need far fewer arithmetic operations at every sample, saving computation, energy and CO₂e.</p>
+      </div>
+
+      <figure class="showcase">
+        <div class="window">
+          <div class="bar" aria-hidden="true"><i></i><i></i><i></i><span>GreenBox</span></div>
+          <img src="assets/demo.gif?v=2" width="960" height="540" alt="GreenBox in action: load the DC motor example, run the identification and inspect the Green models on the Pareto front">
+        </div>
+        <figcaption class="demo-caption">Load an example, run the identification, compare the Green models.</figcaption>
+      </figure>
     </div>
-    <p class="secondary">Prefer a desktop program? <a href="https://github.com/thalitanazare/GreenBox/releases/latest">Download for Windows</a> · Source code on <a href="https://github.com/thalitanazare/GreenBox">GitHub</a></p>
+
+    <div class="inner below">
+        <div class="paths">
+          <a class="path run" href="dist/GreenBox.html?v=2">
+            <h2>Run GreenBox in your browser</h2>
+            <p>Nothing to install. Your data never leave your computer. Five example data sets are built in, so you can try it in a minute.</p>
+            <span class="go">Open the app <span class="arrow">→</span></span>
+          </a>
+          <a class="path" href="docs.html">
+            <h2>Read the documentation</h2>
+            <p>What GreenBox does, how to use it step by step, the data file format, the method behind the Green models and the Python package.</p>
+            <span class="go">Open the documentation <span class="arrow">→</span></span>
+          </a>
+        </div>
+        <p class="secondary">Prefer a desktop program? <a href="download/index.html">Download for Windows</a> · Source code on <a href="https://github.com/thalitanazare/GreenBox">GitHub</a></p>
+    </div>
   </section>
 
-  <figure class="demo-frame">
-    <img src="assets/demo.gif?v=2" alt="GreenBox in action: load the DC motor example, run the identification and inspect the Green models on the Pareto front" loading="lazy">
-  </figure>
-  <p class="demo-caption">Load an example, run the identification, compare the Green models.</p>
-
-  <section class="features">
-    <div class="box"><h3>Identify</h3>
-      <p>NARX, NARMAX, ARX, ARMAX, FIR and Volterra models, with the structure and size chosen by free-run simulation on your data.</p></div>
-    <div class="box"><h3>Weigh the cost</h3>
-      <p>Every model is measured in additions and multiplications per sample, weighted by theory or calibrated on your own processor.</p></div>
-    <div class="box"><h3>Choose</h3>
-      <p>Six decision methods on the Pareto front of accuracy and cost each pick a model, from the cheapest to the most accurate.</p></div>
+  <section class="section">
+    <div class="features">
+      <div class="feature">
+        <span class="num" aria-hidden="true">01</span>
+        <div class="icon" aria-hidden="true">
+          <svg viewBox="0 0 32 32" fill="none"><path d="M4 26C11 26 13 8 28 6" stroke="#2a7f62" stroke-width="2.4" stroke-linecap="round"/><g fill="#376996"><circle cx="6" cy="22" r="2"/><circle cx="12" cy="19" r="2"/><circle cx="17" cy="12" r="2"/><circle cx="24" cy="9" r="2"/></g></svg>
+        </div>
+        <h3>Identify</h3>
+        <p>NARX, NARMAX, ARX, ARMAX, FIR and Volterra models, with the structure and size chosen by free-run simulation on your data.</p>
+      </div>
+      <div class="feature">
+        <span class="num" aria-hidden="true">02</span>
+        <div class="icon" aria-hidden="true">
+          <svg viewBox="0 0 32 32" fill="none" stroke-linecap="round"><path d="M9 5v10M4 10h10" stroke="#2a7f62" stroke-width="2.4"/><path d="M19.5 18.5l7 7M26.5 18.5l-7 7" stroke="#f08a24" stroke-width="2.4"/><path d="M5 26h9" stroke="#bdc4a7" stroke-width="2.4"/></svg>
+        </div>
+        <h3>Weigh the cost</h3>
+        <p>Every model is measured in additions and multiplications per sample, weighted by theory or calibrated on your own processor.</p>
+      </div>
+      <div class="feature">
+        <span class="num" aria-hidden="true">03</span>
+        <div class="icon" aria-hidden="true">
+          <svg viewBox="0 0 32 32" fill="none"><path d="M5 5v22h22" stroke="#bdc4a7" stroke-width="2" stroke-linecap="round"/><path d="M8 9c2 8 7 13 17 15" stroke="#2a7f62" stroke-width="2" stroke-dasharray="2 3" stroke-linecap="round"/><g fill="#376996"><circle cx="8.5" cy="10" r="2"/><circle cx="24" cy="23.5" r="2"/></g><circle cx="13.5" cy="18" r="3" fill="#f08a24"/></svg>
+        </div>
+        <h3>Choose</h3>
+        <p>Six decision methods on the Pareto front of accuracy and cost each pick a model, from the cheapest to the most accurate.</p>
+      </div>
+    </div>
   </section>
 
-  <section class="box cite">
-    <h3 style="margin:0 0 6px">Citing GreenBox</h3>
-    <p style="margin:0">Please cite the software as described in <a href="https://github.com/thalitanazare/GreenBox/blob/main/CITATION.cff"><code>CITATION.cff</code></a> (GitHub shows it under <em>Cite this repository</em>), giving the release you used.</p>
+  <section class="section">
+    <div class="cite">
+      <span class="mark" aria-hidden="true">“</span>
+      <div>
+        <h3>Citing GreenBox</h3>
+        <p>Please cite the software as described in <a href="https://github.com/thalitanazare/GreenBox/blob/main/CITATION.cff"><code>CITATION.cff</code></a> (GitHub shows it under <em>Cite this repository</em>), giving the release you used.</p>
+      </div>
+    </div>
   </section>
 </main>
 
-<footer>GreenBox is open source under the MIT licence · <a href="docs.html">Documentation</a> · <a href="https://github.com/thalitanazare/GreenBox">GitHub</a></footer>
+<footer>
+  <div class="inner"><img src="assets/logo.svg?v=2" alt=""><span>GreenBox is open source under the MIT licence · <a href="docs.html">Documentation</a> · <a href="https://github.com/thalitanazare/GreenBox">GitHub</a></span></div>
+</footer>
 </body>
 </html>
