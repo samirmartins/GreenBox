@@ -19,6 +19,10 @@ if sys.platform.startswith("linux"):
     # Light GTK theme for the native menu bar and dialogs, whatever the desktop theme is
     # (a dark system theme made the menu text unreadable); the page sets its own colours.
     os.environ.setdefault("GTK_THEME", "Adwaita")
+    # Qt backend: GPU compositing of the bundled Chromium can leave the page black on recent
+    # GPUs/drivers (GL_INVALID_OPERATION in the compositor). The interface is plain HTML/SVG,
+    # so software compositing costs nothing visible. Set QTWEBENGINE_CHROMIUM_FLAGS to override.
+    os.environ.setdefault("QTWEBENGINE_CHROMIUM_FLAGS", "--disable-gpu-compositing")
 
 import webview
 from webview.menu import Menu, MenuAction, MenuSeparator
@@ -252,7 +256,7 @@ def main():
     api = Api()
     window = webview.create_window(
         f"{APP_NAME} {__version__}", url=str(RESOURCES / "GreenBox.html"), js_api=api,
-        width=1360, height=900, min_size=(900, 600), background_color="#EEF3EC", text_select=True)
+        width=1360, height=900, min_size=(900, 600), background_color="#12291B", text_select=True)
     api._window = window
     test_out = os.environ.get("GREENBOX_SELFTEST")
     shots_out = os.environ.get("GREENBOX_SCREENSHOTS")

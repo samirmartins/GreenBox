@@ -7,7 +7,7 @@
 <meta name="description" content="GreenBox documentation: what it does, how to use it, the data file format, the Green method, complexity and calibration, and the Python package.">
 <meta name="theme-color" content="#0d2015">
 <link rel="icon" href="assets/logo.svg?v=2" type="image/svg+xml">
-<link rel="stylesheet" href="assets/site.css?v=5">
+<link rel="stylesheet" href="assets/site.css?v=6">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -78,12 +78,12 @@
   <section class="box" id="start">
     <h2>Getting started</h2>
     <h3>In the browser (recommended)</h3>
-    <p><a href="dist/GreenBox.html?v=2">Open GreenBox in the browser</a>. The interface runs entirely in the web browser with Python compiled to WebAssembly (Pyodide): there is nothing to install, and data files never leave the computer. It works on Windows, macOS and Linux in any recent browser. It needs an internet connection the first time to fetch Pyodide and Plotly from their CDNs.</p>
+    <p><a href="dist/GreenBox.html?v=2">Open GreenBox in the browser</a>. The interface runs entirely in the web browser with Python compiled to WebAssembly (Pyodide): there is nothing to install, and data files never leave the computer. It works in any recent desktop browser. It needs an internet connection the first time to fetch Pyodide and Plotly from their CDNs.</p>
     <p>The same app is a single file, <a href="https://github.com/thalitanazare/GreenBox/blob/main/dist/GreenBox.html"><code>dist/GreenBox.html</code></a>: download it and open it by double-clicking. The file can be shared directly (e-mail, cloud drive).</p>
     <h3>Offline, with no internet at all</h3>
-    <p>Run <code>python tools/build_offline.py</code> to create <code>dist/GreenBox-offline/</code> and <code>dist/GreenBox-offline.zip</code> (~13 MB). Unzip, keep the <code>lib</code> folder next to <code>GreenBox.html</code>, and double-click it. Python, NumPy and Plotly are bundled; only <code>.mat</code> files need internet (SciPy is not bundled; use CSV instead). Tested offline in Edge (Chromium) and WebKit (Safari engine) on macOS. Phones are not supported for local files: mobile browsers do not run JavaScript from local HTML files reliably.</p>
-    <h3>Desktop application (Windows)</h3>
-    <p>Download <code>GreenBox-Setup.exe</code> (installer) or <code>GreenBox-Windows.zip</code> (portable) from the <a href="https://github.com/thalitanazare/GreenBox/releases/latest">latest release</a>. The desktop application runs the same interface with native Python and needs no internet. The installer is not signed, so on the first launch Windows SmartScreen may show <em>Windows protected your PC</em>: click <strong>More info</strong>, then <strong>Run anyway</strong>. To build it from source, see <a href="https://github.com/thalitanazare/GreenBox/blob/main/desktop/README.md"><code>desktop/README.md</code></a>.</p>
+    <p>Run <code>python tools/build_offline.py</code> to create <code>dist/GreenBox-offline/</code> and <code>dist/GreenBox-offline.zip</code> (~13 MB). Unzip, keep the <code>lib</code> folder next to <code>GreenBox.html</code>, and double-click it. Python, NumPy and Plotly are bundled; only <code>.mat</code> files need internet (SciPy is not bundled; use CSV instead). Tested offline in Edge (Chromium) and WebKit (Safari engine). Phones are not supported for local files: mobile browsers do not run JavaScript from local HTML files reliably.</p>
+    <h3>Desktop application (Windows and Linux)</h3>
+    <p>Download <code>GreenBox-Setup.exe</code> (installer) or <code>GreenBox-Windows.zip</code> (portable) from the <a href="https://github.com/thalitanazare/GreenBox/releases/latest">latest release</a> for Windows, or <code>GreenBox-x86_64.AppImage</code> for Linux (make it executable with <code>chmod +x</code> and run it). The desktop application runs the same interface with native Python and needs no internet. The installer is not signed, so on the first launch Windows SmartScreen may show <em>Windows protected your PC</em>: click <strong>More info</strong>, then <strong>Run anyway</strong>. To build it from source, see <a href="https://github.com/thalitanazare/GreenBox/blob/main/desktop/README.md"><code>desktop/README.md</code></a>.</p>
     <h3>Python package</h3>
     <p>The algorithms can be used from Python without the interface: see <a href="#python">Python package</a>.</p>
   </section>
@@ -174,7 +174,7 @@
     </table>
 
     <h3 id="calibration">Calibration</h3>
-    <p>The default, <em>processor arithmetic</em>, measures the cost of one 64-bit floating-point addition and one multiplication on the processor of the computer running GreenBox: a chain of dependent operations gives the latency t<sub>+</sub> and t<sub>×</sub> (on an Apple M2: 0.86 and 1.15 ns, ρ ≈ 1.33). In the browser the chain is WebAssembly, translated by the browser into native instructions (same values in any browser); the desktop application runs it as native machine code compiled in C when the application is built, so it works offline and needs no compiler on the user's computer. The optional <em>model evaluation</em> engines time whole polynomials in Python or JavaScript and fit t = t<sub>0</sub> + t<sub>+</sub>a + t<sub>×</sub>b, so their costs also include the interpreter's work. From a terminal, <code>python -m greenbox.calibration --pure</code> gives the pure cost natively (needs a C compiler).</p>
+    <p>The default, <em>processor arithmetic</em>, measures the cost of one 64-bit floating-point addition and one multiplication on the processor of the computer running GreenBox: a chain of dependent operations gives the latency t<sub>+</sub> and t<sub>×</sub> (on the Intel Core i5-8500 used in the GreenBox paper, both are about 1.01 ns, ρ ≈ 1). In the browser the chain is WebAssembly, translated by the browser into native instructions (same values in any browser); the desktop application runs it as native machine code compiled in C when the application is built, so it works offline and needs no compiler on the user's computer. The optional <em>model evaluation</em> engines time whole polynomials in Python or JavaScript and fit t = t<sub>0</sub> + t<sub>+</sub>a + t<sub>×</sub>b, so their costs also include the interpreter's work. From a terminal, <code>python -m greenbox.calibration --pure</code> gives the pure cost natively (needs a C compiler).</p>
 
     <h3 id="carbon">Carbon</h3>
     <p>Carbon per sample is the estimated execution time multiplied by an emission rate (default 121.81 mgCO₂e/min, from the Green Algorithms calculator). Calibrated costs are already times. Theoretical costs are anchored to a reference multiplication time. Both are estimates, not measured energy.</p>

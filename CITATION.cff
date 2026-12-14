@@ -3,7 +3,7 @@ message: "If you use GreenBox, please cite it as below."
 title: "GreenBox"
 abstract: "Polynomial system identification (NARMAX, NARX, ARX, ARMAX, FIR, Volterra) with a Green criterion that trades prediction error against arithmetic complexity."
 type: software
-version: 0.2.0
+version: 0.3.0
 license: MIT
 authors:
   - family-names: "Nazaré"

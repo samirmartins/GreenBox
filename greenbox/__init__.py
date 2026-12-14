@@ -8,4 +8,4 @@ from .pipeline import RunConfig, run
 from .simulate import free_run, one_step_ahead
 from .terms import generate_candidates, genterms, term_to_string
 
-__version__ = "0.2.0"
+__version__ = "0.3.0"

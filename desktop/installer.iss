@@ -1,9 +1,9 @@
 ; Windows installer for GreenBox (Inno Setup 6). Build with:
-;   iscc /DAppVersion=0.2.0 desktop\installer.iss
+;   iscc /DAppVersion=0.3.0 desktop\installer.iss
 ; Installs per user (no administrator rights needed) and creates Start menu / desktop shortcuts.
 
 #ifndef AppVersion
-  #define AppVersion "0.2.0"
+  #define AppVersion "0.3.0"
 #endif
 
 [Setup]
